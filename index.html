@@ -84,12 +84,13 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
 
 .want + .wantp + .pair { margin-top: 0; }
 .info { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.info h4 { margin: 10px 0 0; font: 400 34px/1 var(--big); }
 .info label { display: block; font: 400 20px/1 var(--big); }
 .info .wide { grid-column: 1 / -1; }
 .info input, .info select { display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 12px; background: #000; color: #fff; border: 2px solid #6a6a70; border-radius: 0; font: 400 16px/1 var(--mono); appearance: none; -webkit-appearance: none; }
 .info select { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
 .info [aria-invalid="true"] { border-color: #ff5a50; }
-.info .btn { width: 100%; cursor: pointer; color: #fff; border-radius: 0; } .info .btn.white { color: #000; } @media (hover: hover) { .info .btn.white:hover { color: #fff; } }
+.info .btn { width: 100%; cursor: pointer; background: #000; color: #fff; border-radius: 0; } @media (hover: hover) { .info .btn:hover { background: #fff; color: #000; } }
 .info .btn:disabled { opacity: .5; }
 .info .trap { position: absolute; left: -9999px; }
 .kit .info p { margin: 0; font-size: 14px; color: var(--dim); } .kit .info p.bad { color: #ff7a70; } .info p a { color: #fff; text-decoration: underline; }
@@ -133,7 +134,7 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
   <div class="cap" id="cap">
     <div>
       <h1>FOR EVERYONE WHO WORKS SHOWS.</h1>
-      <p class="lead">Basements to festivals. The signs are the menu. Go ahead, touch things.</p>
+      <p class="lead">Basements to festivals. Most of it is free, and ready right now. The signs are the menu. Go ahead, touch things.</p>
       <p class="when" id="when">Doors at 10 PM. Hard stop at 2 AM.</p>
     </div>
     <div class="go">
@@ -146,23 +147,24 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
 <main class="wrap">
   <section class="room" id="booth" style="margin-top:0">
     <h2>THE BOOTH</h2><p class="sub">gear for the DJ booth</p>
-    <p class="want">TWO NEW THINGS FOR THE BOOTH.</p>
-    <p class="wantp">Leave your email under the one you want. We'll write when it's ready.</p>
+    <p class="want">START TONIGHT. IT'S FREE.</p>
+    <p class="wantp">HARD STOP runs a whole night on your phones. GHOST LINK runs on your Mac. Want the piece that lives in the booth? Leave your email under it.</p>
     <div class="pair">
       <article class="kit" id="panel-info">
         <div class="pic"><img src="panel.webp" width="800" height="480" alt="The HARD STOP panel: 2:13 hours to music off, who is on now and next, and a TELL PRODUCTION button"></div>
         <h3>HARD STOP</h3>
-        <p>A screen in the booth that counts down to music off. The DJ always knows how long is left, and can message production with one tap.</p>
+        <p>Everyone knows when the music stops. One countdown for the DJ, the crew and whoever's watching the clock. The lineup and the booth's asks are on it too, so nobody has to walk up and yell.</p>
         <a class="site" href="https://hardstop.cold.fyi">hardstop.cold.fyi</a>
+        <div class="go"><a class="btn red" href="https://hardstop.cold.fyi/app/">GET THE FREE APP</a></div>
         <form class="info" id="info" action="https://hardstop.cold.fyi/waitlist/" method="get" novalidate>
+          <h4 class="wide">WANT THE PANEL IN YOUR BOOTH?</h4>
           <label class="wide">EMAIL<input id="info-email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
           <label>NAME<input id="info-name" type="text" maxlength="100" autocomplete="name" required></label>
           <label>YOU ARE A<select id="info-role" required><option value="">Pick one</option><option>Venue / club</option><option>Tour manager / production</option><option>DJ</option><option>Promoter</option><option>Sound / lighting tech</option><option>Other</option></select></label>
           <div class="trap" aria-hidden="true"><label>Website<input id="info-web" type="text" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn red wide" type="submit">GET PANEL INFO</button>
-          <p class="wide" id="info-say" role="status">Be first to hear when panels are ready. No spam. <a href="https://hardstop.cold.fyi/privacy/">Privacy</a></p>
+          <button class="btn wide" type="submit">GET PANEL INFO</button>
+          <p class="wide" id="info-say" role="status">A 7-inch screen under the decks. Not on sale yet, so you'd hear first. No spam. <a href="https://hardstop.cold.fyi/privacy/">Privacy</a></p>
         </form>
-        <div class="go"><a class="btn" href="https://hardstop.cold.fyi/app/">GET THE FREE APP</a></div>
       </article>
       <article class="kit" id="box-info">
         <div class="pic"><svg viewBox="140 104 604 402" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" role="img" aria-label="The GHOST LINK box, with its ghost standing on top">
@@ -175,58 +177,59 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
           <g fill="#fff" stroke="none" font-family="JetBrains Mono,monospace" font-weight="600" font-size="34"><text x="394" y="135" style="white-space:pre">  .--.</text><text x="394" y="169" style="white-space:pre"> / oo \</text><text x="394" y="203" style="white-space:pre">|      |/</text><text x="394" y="237" style="white-space:pre">|      |</text><text x="394" y="271" style="white-space:pre"> \/\/\/</text></g>
         </svg></div>
         <h3 class="gl">GHOST LINK</h3>
-        <p>A box in the booth that reads the decks. What's playing, the BPM and the time left show up on any phone, laptop or TV in the room. It only listens.</p>
+        <p>Every deck, on every screen in the room. The track, the BPM and the time left, on any phone, laptop or TV. It reads linked CDJs, XDJs and DJMs. It only listens.</p>
         <a class="site" href="https://ghostlink.cold.fyi">ghostlink.cold.fyi</a>
+        <div class="go"><a class="btn white" href="https://ghostlink.cold.fyi/download/">GET THE FREE MAC APP</a></div>
         <form class="info" id="box" action="https://ghostlink.cold.fyi/" method="get" novalidate>
+          <h4 class="wide">WANT THE BOX IN YOUR BOOTH?</h4>
           <label class="wide">EMAIL<input id="box-email" type="email" maxlength="200" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
           <label>NAME<input id="box-name" type="text" maxlength="100" autocomplete="name" required></label>
           <label>YOU ARE A<select id="box-role" required><option value="">Pick one</option><option>DJ</option><option>Venue / club</option><option>Promoter</option><option>Tour manager / production</option><option>Photographer / video</option><option>VJ / lighting</option><option>Sound tech</option><option>Other</option></select></label>
           <div class="trap" aria-hidden="true"><label>Website<input id="box-web" type="text" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn white wide" type="submit">GET BOX INFO</button>
-          <p class="wide" id="box-say" role="status">Be first to hear when the box is ready. No spam. <a href="https://thirdpolararch.com/privacy">Privacy</a></p>
+          <button class="btn wide" type="submit">GET BOX INFO</button>
+          <p class="wide" id="box-say" role="status">A small, quiet box that makes its own Wi-Fi. No Mac needed. Not on sale yet, so you'd hear first. No spam. <a href="https://thirdpolararch.com/privacy">Privacy</a></p>
         </form>
-        <div class="go"><a class="btn" href="https://ghostlink.cold.fyi/download/">GET THE FREE MAC APP</a></div>
       </article>
     </div>
-    <p class="duo"><b>Each one works on its own.</b> Put them together and the decks show up on the panel too.</p>
+    <p class="duo"><b>Each one works on its own.</b> Put them together and the decks show up on the HARD STOP panel too.</p>
     <ul class="list">
-      <li><a href="https://oncue.cold.fyi"><b>ON CUE<span class="tag">FREE</span></b><span>An iPhone timing game for show crews: hit the cue, ride the fader.</span><i>oncue.cold.fyi</i></a></li>
+      <li><a href="https://oncue.cold.fyi"><b>ON CUE<span class="tag">FREE</span></b><span>Hit the strobe on the 1. Land the fader on the drop. Then see how many milliseconds off you were. A timing game for iPhone and iPad.</span><i>oncue.cold.fyi</i></a></li>
     </ul>
   </section>
   <section class="room" id="lights">
     <h2>THE LIGHTS</h2><p class="sub">visuals and color</p>
     <ul class="list">
-      <li><a href="https://frame.thirdpolararch.com"><b>FRAME</b><span>Visuals for DJs and venues: clip packs, live visualizers, VJ tools.</span><i>frame.thirdpolararch.com</i></a></li>
-      <li><a href="https://softserve.cold.fyi"><b>SOFT SERVE<span class="tag">FREE</span></b><span>A Resolume source plugin for Mac: a living gradient you drop into a clip slot.</span><i>softserve.cold.fyi</i></a></li>
-      <li><a href="https://curtain.cold.fyi"><b>SAFETY CURTAIN<span class="tag">FREE</span></b><span>A Resolume plugin for Mac that keeps the desktop black through quits, crashes and restarts.</span><i>curtain.cold.fyi</i></a></li>
-      <li><a href="https://boothcam.cold.fyi"><b>BOOTHCAM<span class="tag soon">SOON</span></b><span>Phones in the room become live camera sources in Resolume. Waitlist open.</span><i>boothcam.cold.fyi</i></a></li>
-      <li><a href="https://gel.cold.fyi"><b>GEL</b><span>Color for lighting designers: what to mix when.</span><i>gel.cold.fyi</i></a></li>
-      <li><a href="https://permit.cold.fyi"><b>BUREAU OF EFFECTS REGULATION</b><span>Apply for your RMX-1000 Operator's Permit.</span><i>permit.cold.fyi</i></a></li>
+      <li><a href="https://frame.thirdpolararch.com"><b>FRAME<span class="tag">FREE TO START</span></b><span>Your LED wall deserves better than a screensaver. Clips in every screen size, live visuals that move to the music, and a remote on your phone.</span><i>frame.thirdpolararch.com</i></a></li>
+      <li><a href="https://softserve.cold.fyi"><b>SOFT SERVE<span class="tag">FREE</span></b><span>A living gradient for Resolume on Mac. Leave it running or play it like an instrument. Flavors include Espresso Martini and Boston Cream.</span><i>softserve.cold.fyi</i></a></li>
+      <li><a href="https://curtain.cold.fyi"><b>SAFETY CURTAIN<span class="tag">FREE</span></b><span>Your wallpaper is not part of the show. Open Resolume and the desktop goes black, and stays black when it crashes. Put the dog back after. For Mac.</span><i>curtain.cold.fyi</i></a></li>
+      <li><a href="https://boothcam.cold.fyi"><b>BOOTHCAM<span class="tag soon">SOON</span></b><span>The best camera in the room might be in your pocket. Your crew's phones become live cameras in Resolume. We're still building it. The list is open.</span><i>boothcam.cold.fyi</i></a></li>
+      <li><a href="https://gel.cold.fyi"><b>GEL<span class="tag">FREE</span></b><span>Light mixes backwards from paint: red and green make yellow. Pick a color, see what goes with it. On the web and iPhone.</span><i>gel.cold.fyi</i></a></li>
+      <li><a href="https://permit.cold.fyi"><b>BUREAU OF EFFECTS REGULATION</b><span>No RMX-1000 without a Class S permit. Apply, get certified, report a snare roll. Not a real agency. Very real snare rolls.</span><i>permit.cold.fyi</i></a></li>
     </ul>
   </section>
   <section class="room" id="promo">
     <h2>THE PROMO</h2><p class="sub">sell the tickets</p>
     <ul class="list">
-      <li><a href="https://darkroom.ad"><b>DARKROOM</b><span>Meta ads for music and nightlife.</span><i>darkroom.ad</i></a></li>
-      <li><a href="https://school.darkroom.ad"><b>DARKROOM AD SCHOOL<span class="tag">FREE</span></b><span>Free Meta ads training for music and nightlife.</span><i>school.darkroom.ad</i></a></li>
+      <li><a href="https://darkroom.ad"><b>DARKROOM</b><span>We run the Instagram and Facebook ads. You watch the room fill up. For venues, promoters, artists and labels.</span><i>darkroom.ad</i></a></li>
+      <li><a href="https://school.darkroom.ad"><b>DARKROOM AD SCHOOL<span class="tag">FREE</span></b><span>Other ads courses teach you to sell a phone case. Your product expires at midnight. 48 lessons for people who sell tickets and records.</span><i>school.darkroom.ad</i></a></li>
     </ul>
   </section>
   <section class="room" id="deal">
     <h2>THE DEAL</h2><p class="sub">split the money</p>
     <ul class="list">
-      <li><a href="https://copro.cold.fyi"><b>CO-PRO CALCULATOR</b><span>Co-promotion deal calculator.</span><i>copro.cold.fyi</i></a></li>
+      <li><a href="https://copro.cold.fyi"><b>CO-PRO CALCULATOR</b><span>Know if the show makes money before you send the offer. Put in the guarantee, the split and the costs. It gives you the break-even.</span><i>copro.cold.fyi</i></a></li>
     </ul>
   </section>
   <section class="room" id="afters">
-    <h2>AFTERS</h2><p class="sub">something to read on the ride home</p>
+    <h2>AFTERS</h2><p class="sub">free to read on the ride home</p>
     <ul class="list">
-      <li><a href="https://showfile.cold.fyi"><b>THE SHOW FILE</b><span>How an electronic dance music show gets made.</span><i>showfile.cold.fyi</i></a></li>
-      <li><a href="https://polo.cold.fyi"><b>POLO</b><span>How Coachella actually works.</span><i>polo.cold.fyi</i></a></li>
-      <li><a href="https://wristband.cold.fyi"><b>THE WRISTBAND</b><span>How music festivals work, from Newport to Tomorrowland.</span><i>wristband.cold.fyi</i></a></li>
-      <li><a href="https://lastcall.cold.fyi"><b>LAST CALL</b><span>How nightlife works, from closing-time laws to getting home.</span><i>lastcall.cold.fyi</i></a></li>
-      <li><a href="https://tickets.cold.fyi"><b>THE TICKET</b><span>How a concert ticket gets from artist to fan, and who takes a cut on the way.</span><i>tickets.cold.fyi</i></a></li>
-      <li><a href="https://groove.cold.fyi"><b>THE GROOVE</b><span>How a vinyl record is made, pressed, played and collected.</span><i>groove.cold.fyi</i></a></li>
-      <li><a href="https://flip.cold.fyi"><b>THE FLIP</b><span>How sampling works: the breaks, the machines, the law and the money.</span><i>flip.cold.fyi</i></a></li>
+      <li><a href="https://showfile.cold.fyi"><b>THE SHOW FILE</b><span>Everything between the USB stick and the last truck out. How a dance music show gets made, by who, and what that cold air was.</span><i>showfile.cold.fyi</i></a></li>
+      <li><a href="https://polo.cold.fyi"><b>POLO</b><span>How Coachella actually works: the roads, the money, the pyramid, and every billboard on the drive in.</span><i>polo.cold.fyi</i></a></li>
+      <li><a href="https://wristband.cold.fyi"><b>THE WRISTBAND</b><span>Who owns the festival, how the lineup gets made, and what happens to the $11 left on your wrist.</span><i>wristband.cold.fyi</i></a></li>
+      <li><a href="https://lastcall.cold.fyi"><b>LAST CALL</b><span>Why the lights come on at 2, how the door decides, and how a city gets everyone home.</span><i>lastcall.cold.fyi</i></a></li>
+      <li><a href="https://tickets.cold.fyi"><b>THE TICKET</b><span>Every hand your ticket passes through, every fee added on the way, and who keeps it.</span><i>tickets.cold.fyi</i></a></li>
+      <li><a href="https://groove.cold.fyi"><b>THE GROOVE</b><span>How a record gets cut, pressed and played. Bring one: it decodes the writing scratched near the label.</span><i>groove.cold.fyi</i></a></li>
+      <li><a href="https://flip.cold.fyi"><b>THE FLIP</b><span>Four bars of drums ended up on thousands of records, and the drummer never got paid. How sampling works, and what it costs to do it right.</span><i>flip.cold.fyi</i></a></li>
     </ul>
   </section>
 </main>
@@ -244,7 +247,7 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     var f = document.getElementById(id), say = document.getElementById(id + "-say");
     var el = function (k) { return document.getElementById(id + "-" + k); };
     function tell(m, bad) { say.textContent = m; say.className = "wide" + (bad ? " bad" : ""); }
-    function thanks() { f.classList.add("done"); tell("YOU'RE ON THE LIST. WE'LL WRITE WHEN " + ready + "."); }
+    function thanks() { f.classList.add("done"); tell("YOU'RE ON THE LIST. " + ready); }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = { name: el("name").value.trim(), email: el("email").value.trim(), role: el("role").value };
@@ -261,8 +264,8 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
         .catch(function () { b.disabled = false; tell("That didn't go through. Try again, or " + (product ? "email " : "sign up at "), true); var a = document.createElement("a"); a.href = href; a.textContent = text; say.appendChild(a); });
     });
   }
-  signup("info", "", "PANELS ARE READY", "https://hardstop.cold.fyi/waitlist/?src=club", "hardstop.cold.fyi");
-  signup("box", "ghostlink", "THE BOX IS READY", "mailto:hello@thirdpolararch.com?subject=GHOST%20LINK%20waitlist", "hello@thirdpolararch.com");
+  signup("info", "", "THE APP IS FREE, AND IT WORKS TONIGHT.", "https://hardstop.cold.fyi/waitlist/?src=club", "hardstop.cold.fyi");
+  signup("box", "ghostlink", "THE MAC APP IS FREE, AND IT WORKS TONIGHT.", "mailto:hello@thirdpolararch.com?subject=GHOST%20LINK%20waitlist", "hello@thirdpolararch.com");
 })();
 (function () {
   // Tonight runs 10 PM doors to a 2 AM hard stop, in the visitor's own time.
