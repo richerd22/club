@@ -38,7 +38,9 @@ a.sign:hover, button.sign:hover, .sign.lit { background: #fff; color: #000; }
 .up { writing-mode: vertical-rl; transform: rotate(180deg); padding: 0 2px 0 0; }
 .s-booth { top: 32%; left: 50%; width: 132px; height: 44px; margin-left: -66px; }
 .s-co1, .s-co2 { top: 0; width: 72px; height: 44px; } .s-co1 { left: 20%; } .s-co2 { right: 20%; }
-.s-bar { left: 0; top: 30%; width: 44px; height: 40%; color: var(--dim); }
+.s-bar { left: 0; top: 30%; width: 44px; height: 40%; }
+.poke { position: absolute; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .s-deal { right: 0; top: 32%; width: 44px; height: 36%; }
 .s-after { right: 0; top: 0; width: 100px; height: 44px; }
 .s-promo { bottom: 0; left: 24%; width: 140px; height: 44px; } .s-lights { bottom: 0; right: 24%; width: 140px; height: 44px; }
@@ -47,7 +49,7 @@ a.sign:hover, button.sign:hover, .sign.lit { background: #fff; color: #000; }
 .cap { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px 32px; align-items: center; padding: 18px 0 40px; border-top: 2px solid var(--soft); margin-top: 16px; position: relative; }
 .cap::before { content: ""; position: absolute; top: -2px; left: 0; height: 2px; width: var(--night, 0%); background: var(--red); }
 h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
-.when { margin: 6px 0 0; color: var(--dim); font-size: 15px; }
+.lead { margin: 8px 0 0; color: #cfcfd4; } .when { margin: 4px 0 0; color: var(--dim); font-size: 15px; }
 .go { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 4px 24px 0; border: 2px solid #fff; font: 400 26px/1 var(--big); letter-spacing: .02em; transition: background .12s, color .12s; }
 @media (hover: hover) { .btn:hover { background: #fff; color: #000; } }
@@ -67,15 +69,15 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
 .list i, .site { display: block; font-style: normal; color: var(--cyan); font-size: 14px; margin-top: 6px; }
 .list a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 24px; }
-.kit { scroll-margin-top: 16px; display: flex; flex-direction: column; min-width: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; padding-top: 24px; }
+.kit { scroll-margin-top: 16px; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: subgrid; grid-row: span 6; align-content: start; }
 .pic { height: 270px; display: flex; align-items: center; justify-content: center; }
 .pic img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border: 2px solid #fff; border-radius: 12px; }
 .pic svg { display: block; width: 100%; max-width: 380px; height: 100%; }
 .kit h3 { margin: 18px 0 0; font: 400 48px/.95 var(--big); }
-.kit h3.gl { font: 600 34px/45.6px var(--mono); }
+.kit h3.gl { font: 600 34px/45.6px var(--mono); letter-spacing: -.02em; }
 .kit p { margin: 6px 0 0; color: #cfcfd4; } .kit .site { color: var(--cyan); }
-.kit .note { margin-top: 12px; font-size: 14px; color: var(--dim); } .kit .go { margin-top: 18px; } .kit .btn { flex: 1 1 200px; }
+.kit .go { margin-top: 18px; } .kit .btn { flex: 1 1 200px; }
 .duo { margin: 24px 0 0; padding-top: 16px; border-top: 2px solid var(--soft); color: var(--dim); } .duo b { color: #fff; font-weight: 400; }
 .want { margin: 24px 0 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
 .wantp { margin: 8px 0 0; color: #cfcfd4; }
@@ -87,7 +89,7 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
 .info input, .info select { display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 12px; background: #000; color: #fff; border: 2px solid #6a6a70; border-radius: 0; font: 400 16px/1 var(--mono); appearance: none; -webkit-appearance: none; }
 .info select { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
 .info [aria-invalid="true"] { border-color: #ff5a50; }
-.info .btn { width: 100%; cursor: pointer; color: #fff; border-radius: 0; }
+.info .btn { width: 100%; cursor: pointer; color: #fff; border-radius: 0; } .info .btn.white { color: #000; } @media (hover: hover) { .info .btn.white:hover { color: #fff; } }
 .info .btn:disabled { opacity: .5; }
 .info .trap { position: absolute; left: -9999px; }
 .kit .info p { margin: 0; font-size: 14px; color: var(--dim); } .kit .info p.bad { color: #ff7a70; } .info p a { color: #fff; text-decoration: underline; }
@@ -107,7 +109,7 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
   .s-booth { width: 108px; margin-left: -54px; top: 30%; }
   .btn { flex: 1 1 140px; padding: 4px 12px 0; font-size: 24px; }
   .room { padding: 0 16px 14px; } .room h2 { margin-left: -16px; }
-  .pair { grid-template-columns: 1fr; } .pic { height: auto; } .pic svg { height: 220px; }
+  .pair { grid-template-columns: 1fr; } .kit { display: block; } .kit + .kit { margin-top: 40px; } .pic { height: auto; } .pic svg { height: 220px; }
 }
 @media (max-width: 420px) { .sub { display: block; margin: 12px 0 0; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -121,33 +123,36 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     <button class="sign s-co1" type="button" data-co2 aria-label="Fire the left CO2">CO2</button>
     <button class="sign s-co2" type="button" data-co2 aria-label="Fire the right CO2">CO2</button>
     <a class="sign s-after" href="#afters">AFTERS</a>
-    <span class="sign s-bar up" aria-hidden="true">BAR</span>
+    <button class="sign s-bar up" type="button" id="bar" aria-label="BAR: send a water to the booth">BAR</button>
     <a class="sign s-deal up" href="#deal">THE DEAL</a>
     <a class="sign s-promo" href="#promo">THE PROMO</a>
     <a class="sign s-lights" href="#lights">THE LIGHTS</a>
+    <button class="poke" type="button" id="poke-tick" aria-label="Ask TICK, the alarm clock"></button>
+    <p class="sr" id="says" role="status"></p>
   </nav>
   <div class="cap" id="cap">
     <div>
-      <h1>FOR PEOPLE WHO WORK SHOWS.</h1>
-      <p class="when" id="when">Doors 10 PM. Hard stop 2 AM.</p>
+      <h1>EVERYTHING WE MAKE FOR CLUBS.</h1>
+      <p class="lead">The signs are the menu. Go ahead, touch things.</p>
+      <p class="when" id="when">Doors at 10 PM. Hard stop at 2 AM.</p>
     </div>
     <div class="go">
       <a class="btn red" href="#panel-info">GET PANEL INFO</a>
-      <a class="btn white" href="https://ghostlink.cold.fyi/?from=club#waitlist">GET BOX INFO</a>
+      <a class="btn white" href="#box-info">GET BOX INFO</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="room" id="booth" style="margin-top:0">
-    <h2>THE BOOTH</h2><p class="sub">run the night</p>
-    <p class="want">WANT ONE IN YOUR BOOTH?</p>
-    <p class="wantp">HARD STOP runs the night. GHOST LINK reads the decks.</p>
+    <h2>THE BOOTH</h2><p class="sub">gear for the DJ booth</p>
+    <p class="want">TWO NEW THINGS FOR THE BOOTH.</p>
+    <p class="wantp">Leave your email under the one you want. We'll write when it's ready.</p>
     <div class="pair">
       <article class="kit" id="panel-info">
         <div class="pic"><img src="panel.webp" width="800" height="480" alt="The HARD STOP panel: 2:13 hours to music off, who is on now and next, and a TELL PRODUCTION button"></div>
         <h3>HARD STOP</h3>
-        <p>Countdown and comms panel for the DJ booth, plus the app that runs the night.</p>
+        <p>A screen in the booth that counts down to music off. The DJ always knows how long is left, and can message production with one tap.</p>
         <a class="site" href="https://hardstop.cold.fyi">hardstop.cold.fyi</a>
         <form class="info" id="info" action="https://hardstop.cold.fyi/waitlist/" method="get" novalidate>
           <label class="wide">EMAIL<input id="info-email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
@@ -157,9 +162,9 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
           <button class="btn red wide" type="submit">GET PANEL INFO</button>
           <p class="wide" id="info-say" role="status">Be first to hear when panels are ready. No spam. <a href="https://hardstop.cold.fyi/privacy/">Privacy</a></p>
         </form>
-        <div class="go"><a class="btn" href="https://hardstop.cold.fyi/app/">THE APP: FREE</a></div>
+        <div class="go"><a class="btn" href="https://hardstop.cold.fyi/app/">GET THE FREE APP</a></div>
       </article>
-      <article class="kit">
+      <article class="kit" id="box-info">
         <div class="pic"><svg viewBox="140 104 604 402" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" role="img" aria-label="The GHOST LINK box, with its ghost standing on top">
           <path d="M152 398 L249 254 H731 L634 398 Z"/><path d="M152 398 H634 V494 H152 Z"/><path d="M634 398 L731 254 V350 L634 494"/>
           <path d="M648 398v56M662 377v56M675 356v56M689 336v56M703 315v56M717 294v56" stroke="#55555b" stroke-width="3"/>
@@ -170,19 +175,26 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
           <g fill="#fff" stroke="none" font-family="JetBrains Mono,monospace" font-weight="600" font-size="34"><text x="394" y="135" style="white-space:pre">  .--.</text><text x="394" y="169" style="white-space:pre"> / oo \</text><text x="394" y="203" style="white-space:pre">|      |/</text><text x="394" y="237" style="white-space:pre">|      |</text><text x="394" y="271" style="white-space:pre"> \/\/\/</text></g>
         </svg></div>
         <h3 class="gl">GHOST LINK</h3>
-        <p>A small box for the DJ booth: every deck live on any phone browser. It only listens.</p>
+        <p>A box in the booth that reads the decks. What's playing, the BPM and the time left show up on any phone, laptop or TV in the room. It only listens.</p>
         <a class="site" href="https://ghostlink.cold.fyi">ghostlink.cold.fyi</a>
-        <div class="go"><a class="btn white" href="https://ghostlink.cold.fyi/?from=club#waitlist">GET BOX INFO</a><a class="btn" href="https://ghostlink.cold.fyi">FREE FOR MAC</a></div>
-        <p class="note">Be first to hear when the box is ready. No spam.</p>
+        <form class="info" id="box" action="https://ghostlink.cold.fyi/" method="get" novalidate>
+          <label class="wide">EMAIL<input id="box-email" type="email" maxlength="200" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
+          <label>NAME<input id="box-name" type="text" maxlength="100" autocomplete="name" required></label>
+          <label>YOU ARE A<select id="box-role" required><option value="">Pick one</option><option>DJ</option><option>Venue / club</option><option>Promoter</option><option>Tour manager / production</option><option>Photographer / video</option><option>VJ / lighting</option><option>Sound tech</option><option>Other</option></select></label>
+          <div class="trap" aria-hidden="true"><label>Website<input id="box-web" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn white wide" type="submit">GET BOX INFO</button>
+          <p class="wide" id="box-say" role="status">Be first to hear when the box is ready. No spam. <a href="https://thirdpolararch.com/privacy">Privacy</a></p>
+        </form>
+        <div class="go"><a class="btn" href="https://ghostlink.cold.fyi/download/">GET THE FREE MAC APP</a></div>
       </article>
     </div>
-    <p class="duo"><b>Each one works on its own.</b> Together, the booth panel shows the decks too.</p>
+    <p class="duo"><b>Each one works on its own.</b> Put them together and the decks show up on the panel too.</p>
     <ul class="list">
       <li><a href="https://oncue.cold.fyi"><b>ON CUE<span class="tag">FREE</span></b><span>An iPhone timing game for show crews: hit the cue, ride the fader.</span><i>oncue.cold.fyi</i></a></li>
     </ul>
   </section>
   <section class="room" id="lights">
-    <h2>THE LIGHTS</h2><p class="sub">look the part</p>
+    <h2>THE LIGHTS</h2><p class="sub">visuals and color</p>
     <ul class="list">
       <li><a href="https://frame.thirdpolararch.com"><b>FRAME</b><span>Visuals for DJs and venues: clip packs, live visualizers, VJ tools.</span><i>frame.thirdpolararch.com</i></a></li>
       <li><a href="https://softserve.cold.fyi"><b>SOFT SERVE<span class="tag">FREE</span></b><span>A Resolume source plugin for Mac: a living gradient you drop into a clip slot.</span><i>softserve.cold.fyi</i></a></li>
@@ -193,20 +205,20 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     </ul>
   </section>
   <section class="room" id="promo">
-    <h2>THE PROMO</h2><p class="sub">fill the room</p>
+    <h2>THE PROMO</h2><p class="sub">sell the tickets</p>
     <ul class="list">
       <li><a href="https://darkroom.ad"><b>DARKROOM</b><span>Meta ads for music and nightlife.</span><i>darkroom.ad</i></a></li>
       <li><a href="https://school.darkroom.ad"><b>DARKROOM AD SCHOOL<span class="tag">FREE</span></b><span>Free Meta ads training for music and nightlife.</span><i>school.darkroom.ad</i></a></li>
     </ul>
   </section>
   <section class="room" id="deal">
-    <h2>THE DEAL</h2><p class="sub">split it right</p>
+    <h2>THE DEAL</h2><p class="sub">split the money</p>
     <ul class="list">
       <li><a href="https://copro.cold.fyi"><b>CO-PRO CALCULATOR</b><span>Co-promotion deal calculator.</span><i>copro.cold.fyi</i></a></li>
     </ul>
   </section>
   <section class="room" id="afters">
-    <h2>AFTERS</h2><p class="sub">read up on how it all works</p>
+    <h2>AFTERS</h2><p class="sub">something to read on the ride home</p>
     <ul class="list">
       <li><a href="https://showfile.cold.fyi"><b>THE SHOW FILE</b><span>How an electronic dance music show gets made.</span><i>showfile.cold.fyi</i></a></li>
       <li><a href="https://polo.cold.fyi"><b>POLO</b><span>How Coachella actually works.</span><i>polo.cold.fyi</i></a></li>
@@ -220,41 +232,49 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
 </main>
 
 <footer class="foot wrap">
+    <p>Still at coat check: one band jacket, ticket 214.</p>
     <p>made with &lt;3 in Boston by <a href="https://thirdpolararch.com">Third Polar Arch</a></p>
     <p><a href="https://thirdpolararch.com/terms">terms</a> &nbsp; <a href="https://thirdpolararch.com/privacy">privacy</a> &nbsp; <a href="https://map.cold.fyi">every site</a></p>
     <p>Third Polar Arch, PO Box 120264, Boston, MA 02112-0264 &nbsp; <a href="mailto:hello@thirdpolararch.com">hello@thirdpolararch.com</a></p>
   </footer>
 <script>
 (function () {
-  // The panel sign-up goes to the same list as hardstop.cold.fyi's. Fields have no name=, so nothing typed can reach a URL.
-  var f = document.getElementById("info"), say = document.getElementById("info-say");
-  var el = function (k) { return document.getElementById("info-" + k); };
-  function tell(m, bad) { say.textContent = m; say.className = "wide" + (bad ? " bad" : ""); }
-  function thanks() { f.classList.add("done"); tell("YOU'RE ON THE LIST. WE'LL WRITE WHEN PANELS ARE READY."); }
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var d = { name: el("name").value.trim(), email: el("email").value.trim(), role: el("role").value };
-    var wrong = [["email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email), "That email doesn't look right."], ["name", !d.name, "Please add your name."], ["role", !d.role, "Please pick the one closest to you."]];
-    wrong.forEach(function (w) { el(w[0]).setAttribute("aria-invalid", w[1] ? "true" : "false"); });
-    wrong = wrong.filter(function (w) { return w[1]; });
-    if (wrong.length) { tell(wrong[0][2], true); el(wrong[0][0]).focus(); return; }
-    if (el("web").value) return thanks();
-    var b = f.querySelector("button"); b.disabled = true; tell("Sending...");
-    d.updates_ok = true; d.source = "club"; if (location.hostname !== "club.cold.fyi") d.test = true;
-    fetch("https://hardstop-relay.thirdpolararch.workers.dev/site/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
-      .then(function (r) { if (!r.ok) throw 0; thanks(); })
-      .catch(function () { b.disabled = false; tell("That didn't go through. Try again, or sign up at ", true); var a = document.createElement("a"); a.href = "https://hardstop.cold.fyi/waitlist/?src=club"; a.textContent = "hardstop.cold.fyi"; say.appendChild(a); });
-  });
+  // Two lists, one relay: HARD STOP's and GHOST LINK's. Fields have no name=, so nothing typed can reach a URL.
+  function signup(id, product, ready, href, text) {
+    var f = document.getElementById(id), say = document.getElementById(id + "-say");
+    var el = function (k) { return document.getElementById(id + "-" + k); };
+    function tell(m, bad) { say.textContent = m; say.className = "wide" + (bad ? " bad" : ""); }
+    function thanks() { f.classList.add("done"); tell("YOU'RE ON THE LIST. WE'LL WRITE WHEN " + ready + "."); }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var d = { name: el("name").value.trim(), email: el("email").value.trim(), role: el("role").value };
+      var wrong = [["email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email), "That email doesn't look right."], ["name", !d.name, "Please add your name."], ["role", !d.role, "Please pick the one closest to you."]];
+      wrong.forEach(function (w) { el(w[0]).setAttribute("aria-invalid", w[1] ? "true" : "false"); });
+      wrong = wrong.filter(function (w) { return w[1]; });
+      if (wrong.length) { tell(wrong[0][2], true); el(wrong[0][0]).focus(); return; }
+      if (el("web").value) return thanks();
+      var b = f.querySelector("button"); b.disabled = true; tell("Sending...");
+      if (product) d.product = product;
+      d.updates_ok = true; d.source = "club"; if (location.hostname !== "club.cold.fyi") d.test = true;
+      fetch("https://hardstop-relay.thirdpolararch.workers.dev/site/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw 0; thanks(); })
+        .catch(function () { b.disabled = false; tell("That didn't go through. Try again, or " + (product ? "email " : "sign up at "), true); var a = document.createElement("a"); a.href = href; a.textContent = text; say.appendChild(a); });
+    });
+  }
+  signup("info", "", "PANELS ARE READY", "https://hardstop.cold.fyi/waitlist/?src=club", "hardstop.cold.fyi");
+  signup("box", "ghostlink", "THE BOX IS READY", "mailto:hello@thirdpolararch.com?subject=GHOST%20LINK%20waitlist", "hello@thirdpolararch.com");
 })();
 (function () {
   // Tonight runs 10 PM doors to a 2 AM hard stop, in the visitor's own time.
   var $ = function (i) { return document.getElementById(i); };
+  var shut = false; // the half hour after: music off, house lights, almost everybody gone
   var left = null; // minutes to the hard stop, or null in the daytime
   function clock() {
     var d = new Date(), h = d.getHours(), m = d.getMinutes(), now = ((h + 2) % 24) * 60 + m;
     var t = ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " AM" : " PM");
-    left = now < 240 ? 240 - now : null;
-    $("when").textContent = t + ". " + (left ? left + (left === 1 ? " minute" : " minutes") + " to the hard stop." : "Doors 10 PM. Hard stop 2 AM.");
+    left = now < 240 ? 240 - now : null; shut = now >= 240 && now < 270;
+    $("when").textContent = left ? t + ". Hard stop in " + (left > 60 ? Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2) : left + (left === 1 ? " minute" : " minutes")) + "."
+      : shut ? t + ". House lights are up. Get home safe." : h >= 18 ? t + ". Load-in. Doors at 10." : "Doors at 10 PM. Hard stop at 2 AM.";
     $("cap").style.setProperty("--night", (left ? now / 2.4 : 0) + "%");
   }
   clock(); setInterval(clock, 5000);
@@ -262,9 +282,9 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
   var club = $("club"), cv = $("floor"), g = cv.getContext("2d");
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace', BIG = '"Bebas Neue", Impact, sans-serif';
-  var W = 0, H = 0, wide = true, fs = 13, people = [], blocks = [], booth, lasers = [], jets = [], puffs = [], cheers = [];
+  var W = 0, H = 0, wide = true, fs = 13, people = [], blocks = [], booth, lasers = [], jets = [], cheers = [], cup = null, talk = null, boo = 0, cam = null;
   // TICK, layer by layer (metal, body, face, extras), exactly as the panel draws him: firmware/src/tick_art.h, set in VT323.
-  var TICK = {"IDLE":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","    o   o","      v","",""],["","","","","","",""]],"BLINK":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","    -   -","      v","",""],["","","","","","",""]],"LOOK_L":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","   o   o","      -","",""],["","","","","","",""]],"LOOK_R":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","     o   o","      -","",""],["","","","","","",""]],"HYPE_A":[["  (O)_^_(O)","","","","","","    |   |"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","\\   ^   ^   /","      D","",""],["*","","            +","","",".",""]],"HYPE_B":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","\\ /       \\ /"," |         |"," |         |","  \\_______/",""],["","            o","","    *   *","      O","",""],["            *","+","","","","            .",""]],"DANCE_A":[["  (O)_|_(O)","","","","","","   _/    '-_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","\\   ^   ^   /","      D","",""],["","","","","","",""]],"DANCE_B":[["  (O)_|_(O)","","","","",""," _-'    \\_"],["","   .-'''-.","  /       \\"," |         |","<|         |>","  \\_______/",""],["","","","    ^   ^","      o","",""],["","","","","","",""]],"DANCE_C":[["  (O)_|_(O)","","","","","","    |   |"],["","   .-'''-.","\\ /       \\ /"," |         |"," |         |","  \\_______/",""],["","o           o","","    >   <","      D","",""],["","","","","","",""]]};
+  var TICK = {"ANGRY":[["  (O)_|_(O)", "", "", "", "", "", "   _/   \\_"], ["", "   .-'''-.", "  /       \\", " |         |", " |         |", "  \\_______/", ""], ["", "", "    \\   /", "    o   o", "      ^", "", ""], ["", "", "", "", "", "", ""]],"IDLE":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","    o   o","      v","",""],["","","","","","",""]],"BLINK":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","    -   -","      v","",""],["","","","","","",""]],"LOOK_L":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","   o   o","      -","",""],["","","","","","",""]],"LOOK_R":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","     o   o","      -","",""],["","","","","","",""]],"HYPE_A":[["  (O)_^_(O)","","","","","","    |   |"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","\\   ^   ^   /","      D","",""],["*","","            +","","",".",""]],"HYPE_B":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","\\ /       \\ /"," |         |"," |         |","  \\_______/",""],["","            o","","    *   *","      O","",""],["            *","+","","","","            .",""]],"DANCE_A":[["  (O)_|_(O)","","","","","","   _/    '-_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","\\   ^   ^   /","      D","",""],["","","","","","",""]],"DANCE_B":[["  (O)_|_(O)","","","","",""," _-'    \\_"],["","   .-'''-.","  /       \\"," |         |","<|         |>","  \\_______/",""],["","","","    ^   ^","      o","",""],["","","","","","",""]],"DANCE_C":[["  (O)_|_(O)","","","","","","    |   |"],["","   .-'''-.","\\ /       \\ /"," |         |"," |         |","  \\_______/",""],["","o           o","","    >   <","      D","",""],["","","","","","",""]]};
   var INK = ["#9a9aa0", "#ffc266", "#fff", "#19c3f3"];
   // The GHOST LINK ghost and his moves, the same ones as ghostlink.cold.fyi.
   var BODY = { n: ["|      | ", "|      | "], hr: ["|      | ", " |      |"], hl: [" |      |", "|      | "], up: ["|      |/", "|      | "], out: ["|      |-", "|      | "], dn: ["|      | ", "|      |\\"] };
@@ -293,8 +313,9 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     // a phone on its side has no room for the ghost below TICK: they stand side by side
     ghost.side = !wide && W > 600 && H - tick.y - th - 76 - ghost.h < 0; if (ghost.side) tick.x = W / 2 - tw - 34;
     blocks.push(tick);
-    lasers = [{ x: booth.x + 8, y: booth.h + 3 }, { x: booth.x + bw - 8, y: booth.h + 3 }]; puffs = [];
-    jets = [blocks[1], blocks[2]].map(function (b) { return { x: b.x + b.w / 2, y: b.y + b.h, on: 0, el: b.el }; });
+    var pk = $("poke-tick").style; pk.left = tick.x + "px"; pk.top = tick.y + "px"; pk.width = tw + "px"; pk.height = th + "px";
+    lasers = [{ x: booth.x + 8, y: booth.h + 3 }, { x: booth.x + bw - 8, y: booth.h + 3 }];
+    jets = [blocks[1], blocks[2]].map(function (b) { return { x: b.x + b.w / 2, y: b.y + b.h, from: -1e6, on: -1e6, el: b.el }; });
     // the crowd: staggered rows, nobody standing on a sign
     people = [];
     var cw = fs * 0.6, sx = W > 700 ? 34 : 25, sy = W > 700 ? 25 : 20, i = 0;
@@ -306,6 +327,10 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
       if (y < booth.h + 4) continue; // the wall side of the booth stays clear
       people.push({ x: px, y: py, b: box, r: rnd(i + 5000), s: rnd(i + 77) });
     }
+    // somebody is always filming the CO2
+    cam = people.filter(function (p) { var dy = p.y - jets[0].y, D = wide ? Math.min(H - 110, 330) : H * 0.46; return p.x > (wide ? 90 : 62) && (dy > D + 26 || Math.abs(p.x - jets[0].x - (wide ? 0 : 0.42) * dy) > 5 + dy * 0.25 + 30); }).sort(function (a, b) { return far(a) - far(b); })[0];
+    function far(p) { return Math.hypot(p.x - jets[0].x - (wide ? -120 : 74), p.y - jets[0].y - (wide ? 120 : 90)); }
+    people = people.filter(function (p) { return !cam || p === cam || Math.abs(p.y - cam.y) > 24 || p.x > cam.x + 14 || p.x < cam.x - 46; }); // elbow room for the flash
     if (still) draw(performance.now());
   }
 
@@ -314,17 +339,31 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
   function line(x1, y1, x2, y2, c, lw) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
 
   function drawTick(t, drop, beat) {
-    var f = still ? "DANCE_C" : drop ? ["DANCE_A", "HYPE_A", "DANCE_C", "DANCE_B", "HYPE_B", "DANCE_C"][beat % 6] : beat % 9 === 4 && t * BPS % 1 < 0.4 ? "BLINK" : ["IDLE", "IDLE", "LOOK_L", "IDLE", "LOOK_R"][(beat >> 3) % 5];
+    var f = talk ? (t * 1000 + t0 - talk.t < 1500 || beat % 4 < 3 ? talk.face : "BLINK") : shut ? "IDLE" : still ? "DANCE_C" : drop ? ["DANCE_A", "HYPE_A", "DANCE_C", "DANCE_B", "HYPE_B", "DANCE_C"][beat % 6] : beat % 9 === 4 && t * BPS % 1 < 0.4 ? "BLINK" : ["IDLE", "IDLE", "LOOK_L", "IDLE", "LOOK_R"][(beat >> 3) % 5];
     g.font = tick.c * 2.5 + "px VT323, " + MONO; g.textAlign = "center"; g.textBaseline = "middle";
     g.fillStyle = "#000"; g.beginPath(); [[1.5, 5.8], [1.5, 3], [3, 1.6], [2.2, 0.2], [10.8, 0.2], [10, 1.6], [11.5, 3], [11.5, 5.8]].forEach(function (q) { g.lineTo(tick.x + q[0] * tick.c, tick.y + q[1] * tick.c * 1.75); }); g.fill();
     TICK[f].forEach(function (rows, k) { g.fillStyle = INK[k]; rows.forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] !== " ") g.fillText(row[c], tick.x + (c + 0.5) * tick.c, tick.y + (r + 0.5) * tick.c * 1.75); }); });
   }
-  function drawGhost(x, y, drop, beat) {
+  // his policies. He has a lot of them. All canon.
+  var SAYS = ["NINE MORE MINUTES|IS A SONG,|NOT A PLAN.", "NEVER LATE.|SOMETIMES EARLY.|NEVER LATE.", "DON'T TOUCH|THE POWER STRIP.", "I'M NOT A TIMER.|MY WIFE IS|A TIMER.", "THAT'S A CITATION.", "THANK THE|BARBACK.", "SKYDIVING?|JUST A HOBBY.", "THE NUMBER IS|THE POINT.|NOT ME.", "NEVER LEFT|THE BOOTH.", "THAT'S TWO|CITATIONS."], nSay = 0;
+  function speak(line, face) { talk = { l: line.split("|"), t: performance.now(), face: face || "ANGRY" }; $("says").textContent = "TICK: " + line.replace(/\|/g, " "); if (still) { draw(performance.now()); setTimeout(function () { draw(performance.now()); }, 4300); } }
+  function sayBox() { var f = tick.c * 2.5, w = Math.max.apply(null, talk.l.map(function (l) { return l.length; })) * f * 0.4 + 22, h = talk.l.length * f + 12; var b = { x: Math.max(8, Math.min(W - 8 - w, tick.x + tick.w / 2 - w / 2)), y: tick.y + tick.h + 9, w: w, h: h, f: f };
+    if (blocks.some(function (k) { return k !== tick && hit(b, k, 3); })) { b.x = tick.x - w - 12; b.y = tick.y + tick.h / 2 - h / 2; b.side = 1; } // no room under him (a phone on its side): it goes beside him
+    return b; }
+  function drawSay(b) {
+    var m = tick.x + tick.w / 2; rr(b.x, b.y, b.w, b.h, 4, "#fff", 2);
+    g.fillStyle = "#000"; g.strokeStyle = "#fff"; g.beginPath();
+    if (b.side) { var r = b.x + b.w, c = b.y + b.h / 2; g.moveTo(r - 1, c - 7); g.lineTo(r + 8, c); g.lineTo(r - 1, c + 7); g.fill(); g.stroke(); g.fillRect(r - 3, c - 6, 2, 12); }
+    else { g.moveTo(m - 7, b.y + 1); g.lineTo(m, b.y - 8); g.lineTo(m + 7, b.y + 1); g.fill(); g.stroke(); g.fillRect(m - 6, b.y + 1, 12, 2); }
+    g.font = b.f + "px VT323, " + MONO; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff";
+    talk.l.forEach(function (l, i) { g.fillText(l, b.x + b.w / 2, b.y + 7 + (i + 0.5) * b.f); });
+  }
+  function drawGhost(x, y, drop, beat, now) {
     var bag = drop ? BIGM : CALM, m = bag[(beat >> 4) % bag.length], p = still ? {} : m[beat % m.length], b = BODY[p.b || "n"], f = ghost.f;
     g.save(); g.translate(x + ghost.w / 2 + (p.x || 0) * f / 20, y + ghost.h + (p.y || 0) * f / 20); g.rotate((p.r || 0) * Math.PI / 180);
     g.font = "600 " + f + "px " + MONO; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fff";
     g.fillStyle = "#000"; g.beginPath(); [[0.5, 4.5], [0.5, 2], [1.4, 1], [2.4, 0.3], [5.6, 0.3], [6.6, 1], [7.5, 2], [7.5, 4.5]].forEach(function (q) { g.lineTo(-ghost.w / 2 + q[0] * f * 0.6, (q[1] - 5) * f); }); g.fill(); g.fillStyle = "#fff";
-    ["  .--.", " / oo \\", b[0], b[1], HEM[p.h || "n"]].forEach(function (s, i) { g.fillText(s, -ghost.w / 2, (i - 4.5) * f); });
+    ["  .--.", now - boo < 1300 ? " / >< \\" : drop ? " / ^^ \\" : " / oo \\", b[0], b[1], HEM[p.h || "n"]].forEach(function (s, i) { g.fillText(s, -ghost.w / 2, (i - 4.5) * f); });
     g.restore();
   }
 
@@ -380,12 +419,39 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     });
   }
 
+  // CO2, set in type like everything else in here. Hard and narrow at the nozzle, wide at the end; when the valve shuts it falls and breaks up.
+  var GAS = ".:+*#%@";
+  function gas(j, k, now, x, y) {
+    if (now < j.from || now > j.on + 900) return 0;
+    var a = (now - j.from) / 1000, b = Math.max(0, now - j.on) / 1000, D = wide ? Math.min(H - 110, 330) : H * 0.46, aim = wide ? 0 : k ? -0.42 : 0.42;
+    var dy = y - j.y - 4, front = D * (1 - Math.exp(-7 * a)), back = b ? D * 1.05 * (1 - Math.exp(-3.4 * b)) : 0;
+    if (dy < back || dy > front) return 0;
+    var lip = Math.min(1, (front - dy) / (D * 0.3)); // the leading edge is thin and torn
+    var hw = 5 + dy * (wide ? 0.2 : 0.17) * (1 + b * 0.35), q = Math.abs(x - j.x - aim * dy) / hw; if (q > 1.25) return 0;
+    var tk = Math.floor(now / 66), n = rnd(Math.floor(x / 7) * 13.7 + (Math.floor(y / 11) - tk) * 91.3 + k * 7);
+    return 1.25 - q * q * 0.95 - (dy / D) * 0.5 + (n - 0.5) * 0.55 - b * 0.75 - (1 - lip) * (0.5 + n * 0.75);
+  }
+  function drawGas(now, clear) {
+    var cw = wide ? 8 : 6, ch = wide ? 12 : 9;
+    g.font = "700 " + (ch + 1) + "px " + MONO; g.textAlign = "center"; g.textBaseline = "middle";
+    jets.forEach(function (j, k) {
+      if (now < j.from || now > j.on + 900) return;
+      // whoever stands in the jet takes it: nothing comes out the other side
+      var end = H - 52; clear.forEach(function (c) { for (var q = -1; q <= 1; q++) if (c.y > j.y + 10 && c.y < end && gas(j, k, Math.max(j.from + 600, Math.min(now, j.on)), c.x + c.w / 2 + q * c.w / 2, c.y + 4) > 0.05) end = c.y - 6; });
+      for (var y = j.y + 8; y < end; y += ch) for (var i = -16; i <= 16; i++) {
+        var lean = wide ? 0 : Math.round((k ? -0.42 : 0.42) * (y - j.y) / cw), x = j.x + (i + lean) * cw, v = gas(j, k, now, x, y); if (v < 0.12 || clear.some(function (c) { return hit({ x: x - cw / 2, y: y - ch / 2, w: cw, h: ch }, c, 5); })) continue;
+        var c = Math.min(GAS.length - 1, Math.floor(v * GAS.length)); g.fillStyle = c > 3 ? "#fff" : c > 1 ? "#cfcfd4" : "#8a8a90"; g.fillText(GAS[c], x, y);
+      }
+    });
+  }
+  function fire(j, now, ms) { j.from = now; j.on = now + ms; }
+
   var BPS = 142 / 60 / 2; // the room dances half-time to 142
   function mix(c, a) { var o = "#"; for (var i = 1; i < 7; i += 2) o += ("0" + Math.round(parseInt(c.substr(i, 2), 16) * a + 235 * (1 - a)).toString(16)).slice(-2); return o; }
   var COL = ["#ff4a3d", "#19c3f3", "#a78bff", "#1ed760"], lastDrop = false, lightsEl = club.querySelector(".s-lights");
   function draw(now) {
-    var t = Math.max(0, now - t0) / 1000, loop = t % 22, drop = still || (loop > 7 && loop < 16), song = Math.floor(t / 22), beat = Math.floor(t * BPS), beams = [], ink = COL[song % COL.length];
-    if (drop !== lastDrop) { lastDrop = drop; lightsEl.classList.toggle("lit", drop && !still); if (drop && !still) jets.forEach(function (j) { j.on = now + 1300; }); }
+    var t = Math.max(0, now - t0) / 1000, loop = t % 22, drop = !shut && (still || (loop > 7 && loop < 16)), song = Math.floor(t / 22), beat = Math.floor(t * BPS), beams = [], ink = COL[song % COL.length];
+    if (drop !== lastDrop) { lastDrop = drop; lightsEl.classList.toggle("lit", drop && !still); if (drop && !still) jets.forEach(function (j) { fire(j, now, 1100); }); }
     g.clearRect(0, 0, W, H);
     // the walls, with the door left open at the bottom
     var d1 = wide ? W * 0.08 : W * 0.03, d2 = wide ? W * 0.15 : W * 0.14;
@@ -395,6 +461,17 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     var gx = W / 2 + Math.sin(t * 0.13 + 2) * amp - ghost.w / 2, gy = fy + Math.max(0, H - fy - 62 - ghost.h) * (0.5 + 0.5 * Math.sin(t * 0.19 + 1));
     if (ghost.side) { gx = W / 2 + 40 + Math.sin(t * 0.4) * 14; gy = tick.y + 8; }
     var gb = { x: gx, y: gy - ghost.f * 0.4, w: ghost.w, h: ghost.h + ghost.f * 0.4 };
+    // TICK has the floor: people make room, and the ghost, being a ghost, vanishes if it's in the way
+    if (talk && now - talk.t > 4200) talk = null;
+    var sb = talk && sayBox(), hide = sb && hit(gb, sb, 8); ghost.box = hide ? null : gb;
+    // a water, on its way from the bar to the booth. It never gets there.
+    var cb = null;
+    if (cup) {
+      var ca = (now - cup) / 1000, go = ca < 2.6 ? ca / 2.6 : ca < 4.4 ? 1 : 1 - (ca - 4.4) / 1.6, bar = blocks[3], ex = blocks[0].x - 30, ey = blocks[0].y + blocks[0].h - 14;
+      if (ca > 2.6 && !cup.said) { cup = Object.assign(new Number(cup), { said: 1 }); speak("IF IT'S WET,|IT'S NOT NEAR|THE MIXER."); }
+      if (go < 0) cup = null; else { go = go * go * (3 - 2 * go); var bx = bar.x + bar.w + 6, by = bar.y + bar.h / 2; cb = { x: bx + (ex - bx) * go, y: by + (ey - by) * go - Math.abs(Math.sin(ca * 9)) * (ca > 2.6 && ca < 4.4 ? 0 : 3), w: 14, h: 15 }; }
+    }
+    var shown = false, filming = cam && jets.some(function (j) { return now >= j.from && now < j.on + 300; });
     // lasers, under the people
     if (drop) {
       g.strokeStyle = ink; g.lineWidth = 1.2; g.globalAlpha = still ? 0.5 : Math.min(1, (loop - 7) * 2, (16 - loop) * 2) * 0.75;
@@ -410,7 +487,10 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     cheers = cheers.filter(function (c) { return now - c.t < 1600; });
     g.font = "700 " + fs + "px " + MONO; g.textAlign = "center"; g.textBaseline = "middle";
     people.forEach(function (p) {
-      if (hit(p.b, gb, 4)) return;
+      if (!hide && hit(p.b, gb, 4) || sb && hit(p.b, sb, 4) || cb && hit(p.b, cb, 3)) return;
+      if (shut && p.s < 0.9) return;
+      if ([-13, 0, 13].some(function (o) { return gas(jets[0], 0, now, p.x + o, p.y) > 0 || gas(jets[1], 1, now, p.x + o, p.y) > 0; })) return; // you can't see anybody in there
+      if (p === cam) { shown = true; g.fillStyle = "#fff"; g.fillText("o", p.x + 8, p.y); g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.strokeRect(p.x - 12, p.y - 4, 12, 9); g.fillRect(p.x - 8, p.y - 7, 5, 3); return; }
       var up = drop && Math.sin(t * 6.6 + p.r * 2.2) > -0.75 + p.s * 1.7;
       for (var i = 0; i < cheers.length && !up; i++) { var q = Math.hypot(p.x - cheers[i].x, p.y - cheers[i].y), a = (now - cheers[i].t) / 1600; up = Math.abs(q - a * 320) < 70; }
       // whoever a beam lands on takes its colour
@@ -418,27 +498,25 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
       g.fillStyle = near < 16 ? mix(ink, near < 7 ? 1 : (16 - near) / 9) : up ? "#dcdce0" : p.s > 0.6 ? "#a5a5ab" : "#77777d";
       g.fillText(up ? "\\o/" : "o", p.x, p.y + (still ? 0 : Math.sin(t * 6.6 + p.r * 6) * (drop ? 2 : 1)));
     });
-    // CO2: a hard jet out of the nozzle that slows, spreads and hangs
-    var dt = Math.min(60, now - (draw.last || now)); draw.last = now;
-    var D = wide ? Math.min(H - 110, 330) : H * 0.5, S = wide ? 46 : 26, aim = wide ? 0 : 0.42;
-    jets.forEach(function (j, k) {
-      var on = now < j.on; j.el.classList.toggle("lit", on);
-      if (on) for (var n = dt * (wide ? 0.42 : 0.26) + Math.random(); n >= 1; n--) puffs.push({ k: k, t: now - Math.random() * dt, d: 0.55 + Math.random() * 0.45, u: Math.random() + Math.random() + Math.random() - 1.5, s: Math.random(), l: 1100 + Math.random() * 900 });
-    });
-    puffs = puffs.filter(function (p) { return now - p.t < p.l; });
-    puffs.forEach(function (p) {
-      var a = (now - p.t) / 1000, e = (1 - Math.exp(-3 * a)) * p.d, life = (now - p.t) / p.l, j = jets[p.k], y = e * D, x = p.u * S * Math.pow(e, 1.15) * 1.6 + (p.k ? -1 : 1) * aim * y;
-      var v = Math.round((1 - Math.max(0, life - 0.35) / 0.65) * (150 + p.s * 105));
-      g.fillStyle = "rgba(" + v + "," + v + "," + v + "," + (1 - Math.pow(life, 3)).toFixed(2) + ")"; g.beginPath(); g.arc(j.x + x, j.y + 5 + y, (wide ? 1 : 0.8) + e * (1 + p.s * 2.4) * (wide ? 1 : 0.7), 0, 7); g.fill();
-    });
+    jets.forEach(function (j) { j.el.classList.toggle("lit", now < j.on); });
+    drawGas(now, [hide ? null : gb, sb, cb, tick].filter(Boolean));
+    if (filming && shown && t * 1000 % 420 < 130) { g.strokeStyle = "#fff"; g.lineWidth = 1.5; for (var i = 0; i < 7; i++) { var q = Math.PI * (0.55 + i * 0.15); line(cam.x - 8 + Math.cos(q) * 9, cam.y + Math.sin(q) * 9, cam.x - 8 + Math.cos(q) * 15, cam.y + Math.sin(q) * 15, "#fff", 1.5); } }
+    if (cb) { g.strokeStyle = "#19c3f3"; g.lineWidth = 2; g.fillStyle = "#000"; g.beginPath(); g.moveTo(cb.x, cb.y); g.lineTo(cb.x + 3, cb.y + 15); g.lineTo(cb.x + 11, cb.y + 15); g.lineTo(cb.x + 14, cb.y); g.fill(); g.stroke(); line(cb.x + 2, cb.y + 5, cb.x + 12, cb.y + 5, "#19c3f3", 1.5); }
     // the two of them stand in front of it all
-    drawGhost(gx, gy, drop, beat);
+    if (!hide) drawGhost(gx, gy, drop, beat, now);
+    if (sb) drawSay(sb);
     drawTick(t, drop, beat);
   }
 
-  // tap the floor and hands go up around you; tap CO2 and it goes off
-  cv.addEventListener("click", function (e) { var r = cv.getBoundingClientRect(); if (!still) cheers.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); });
-  [].forEach.call(club.querySelectorAll("[data-co2]"), function (b, i) { b.addEventListener("click", function () { if (!still) jets[i].on = performance.now() + 900; }); });
+  // tap the floor and hands go up around you; tap the ghost and it makes a face; tap CO2 and it goes off
+  cv.addEventListener("click", function (e) {
+    var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
+    if (ghost.box && hit({ x: x, y: y, w: 0, h: 0 }, ghost.box, 4)) { boo = now; return; }
+    if (!still) cheers.push({ x: x, y: y, t: now });
+  });
+  [].forEach.call(club.querySelectorAll("[data-co2]"), function (b, i) { b.addEventListener("click", function () { if (!still) fire(jets[i], performance.now(), 900); }); });
+  $("poke-tick").addEventListener("click", function () { if (left && left <= 10) speak("NOT NOW.|WATCH THE NUMBER."); else if (shut) speak("THAT'S THE JOB.|GOODNIGHT.", "IDLE"); else speak(SAYS[nSay++ % SAYS.length]); });
+  $("bar").addEventListener("click", function () { if (still) speak("IF IT'S WET,|IT'S NOT NEAR|THE MIXER."); else if (left && left <= 10) speak("NOT NOW.|WATCH THE NUMBER."); else if (!cup) cup = new Number(performance.now()); });
 
   var seen = true, last = 0;
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(club);
