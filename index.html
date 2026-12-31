@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root { --bg:#000; --fg:#fff; --dim:#9a9aa0; --line:#fff; --soft:#2a2a2e; --amber:#ffc266; --red:#e5170f; --green:#1ed760; --cyan:#19c3f3;
   --big:"Bebas Neue","Oswald",Impact,"Arial Narrow",sans-serif; --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace; }
@@ -70,11 +70,12 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 24px; }
 .kit { scroll-margin-top: 16px; display: flex; flex-direction: column; min-width: 0; }
 .pic { height: 270px; display: flex; align-items: center; justify-content: center; }
-.pic img { display: block; max-width: 100%; height: auto; max-height: 100%; border: 2px solid #fff; border-radius: 12px; }
+.pic img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border: 2px solid #fff; border-radius: 12px; }
 .pic svg { display: block; width: 100%; max-width: 380px; height: 100%; }
 .kit h3 { margin: 18px 0 0; font: 400 48px/.95 var(--big); }
+.kit h3.gl { font: 600 34px/45.6px var(--mono); }
 .kit p { margin: 6px 0 0; color: #cfcfd4; } .kit .site { color: var(--cyan); }
-.kit .go { margin-top: 18px; } .kit .btn { flex: 1 1 200px; }
+.kit .note { margin-top: 12px; font-size: 14px; color: var(--dim); } .kit .go { margin-top: 18px; } .kit .btn { flex: 1 1 200px; }
 .duo { margin: 24px 0 0; padding-top: 16px; border-top: 2px solid var(--soft); color: var(--dim); } .duo b { color: #fff; font-weight: 400; }
 .want { margin: 24px 0 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
 .wantp { margin: 8px 0 0; color: #cfcfd4; }
@@ -141,7 +142,7 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
   <section class="room" id="booth" style="margin-top:0">
     <h2>THE BOOTH</h2><p class="sub">run the night</p>
     <p class="want">WANT ONE IN YOUR BOOTH?</p>
-    <p class="wantp">Neither is on sale yet. Leave your email and you'll hear first.</p>
+    <p class="wantp">HARD STOP runs the night. GHOST LINK reads the decks.</p>
     <div class="pair">
       <article class="kit" id="panel-info">
         <div class="pic"><img src="panel.webp" width="800" height="480" alt="The HARD STOP panel: 2:13 hours to music off, who is on now and next, and a TELL PRODUCTION button"></div>
@@ -159,17 +160,20 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
         <div class="go"><a class="btn" href="https://hardstop.cold.fyi/app/">THE APP: FREE</a></div>
       </article>
       <article class="kit">
-        <div class="pic"><svg viewBox="0 0 380 250" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" role="img" aria-label="The GHOST LINK box, with its ghost sitting on top">
-          <path d="M30 160 L110 96 H350 L290 160 Z"/><path d="M30 160 H290 V216 H30 Z"/><path d="M290 160 L350 96 V152 L290 216"/>
-          <g stroke-width="2"><rect x="46" y="176" width="26" height="24"/><path d="M52 176v8M57 176v8M62 176v8M67 176v8"/><rect x="96" y="182" width="32" height="11" rx="2"/><rect x="140" y="182" width="32" height="11" rx="2"/><rect x="188" y="182" width="22" height="11" rx="5.5"/></g>
-          <circle cx="268" cy="188" r="4" fill="#1ed760" stroke="none"/>
-          <text x="184" y="145" fill="#fff" stroke="none" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="21" font-style="italic">GHOST LINK</text>
-          <g><path d="M200 114V62c0-42 60-42 60 0v52l-10-13-10 13-10-13-10 13-10-13z" fill="#000"/><circle cx="222" cy="64" r="4"/><circle cx="238" cy="64" r="4"/></g>
+        <div class="pic"><svg viewBox="140 104 604 402" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" role="img" aria-label="The GHOST LINK box, with its ghost standing on top">
+          <path d="M152 398 L249 254 H731 L634 398 Z"/><path d="M152 398 H634 V494 H152 Z"/><path d="M634 398 L731 254 V350 L634 494"/>
+          <path d="M648 398v56M662 377v56M675 356v56M689 336v56M703 315v56M717 294v56" stroke="#55555b" stroke-width="3"/>
+          <g stroke-width="3"><rect x="186" y="421" width="49" height="50" rx="2"/><path d="M194 429v13M202 429v13M210 429v13M218 429v13M226 429v13"/><rect x="282" y="435" width="59" height="22" rx="2"/><rect x="364" y="435" width="59" height="22" rx="2"/><rect x="455" y="436" width="38" height="20" rx="10"/></g>
+          <circle cx="586" cy="446" r="6" fill="#1ed760" stroke="none"/>
+          <text transform="matrix(1 0 -.6 1 445 354)" fill="#fff" stroke="none" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="600" font-size="43">GHOST LINK</text>
+          <rect x="411" y="246" width="130" height="24" fill="#000" stroke="none"/>
+          <g fill="#fff" stroke="none" font-family="JetBrains Mono,monospace" font-weight="600" font-size="34"><text x="394" y="135" style="white-space:pre">  .--.</text><text x="394" y="169" style="white-space:pre"> / oo \</text><text x="394" y="203" style="white-space:pre">|      |/</text><text x="394" y="237" style="white-space:pre">|      |</text><text x="394" y="271" style="white-space:pre"> \/\/\/</text></g>
         </svg></div>
-        <h3>GHOST LINK</h3>
+        <h3 class="gl">GHOST LINK</h3>
         <p>A small box for the DJ booth: every deck live on any phone browser. It only listens.</p>
         <a class="site" href="https://ghostlink.cold.fyi">ghostlink.cold.fyi</a>
         <div class="go"><a class="btn white" href="https://ghostlink.cold.fyi/?from=club#waitlist">GET BOX INFO</a><a class="btn" href="https://ghostlink.cold.fyi">FREE FOR MAC</a></div>
+        <p class="note">Be first to hear when the box is ready. No spam.</p>
       </article>
     </div>
     <p class="duo"><b>Each one works on its own.</b> Together, the booth panel shows the decks too.</p>
@@ -259,9 +263,14 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace', BIG = '"Bebas Neue", Impact, sans-serif';
   var W = 0, H = 0, wide = true, fs = 13, people = [], blocks = [], booth, lasers = [], jets = [], puffs = [], cheers = [];
-  var TICK = ["(o)_|_(o)", ".-'''-.", "/       \\", "|  o o  |", "|   v   |", "\\_______/", "_/   \\_"];
-  var TICKUP = ["(o)_|_(o)", ".-'''-.", "/       \\", "|  ^ ^  |", "|   D   |", "\\_______/", "_/   \\_"];
-  var GHOST = [".----.", "/ oo   \\", "|      |", "|      |", "\\/\\/\\/\\/"];
+  // TICK, layer by layer (metal, body, face, extras), exactly as the panel draws him: firmware/src/tick_art.h, set in VT323.
+  var TICK = {"IDLE":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","    o   o","      v","",""],["","","","","","",""]],"BLINK":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","    -   -","      v","",""],["","","","","","",""]],"LOOK_L":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","   o   o","      -","",""],["","","","","","",""]],"LOOK_R":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","     o   o","      -","",""],["","","","","","",""]],"HYPE_A":[["  (O)_^_(O)","","","","","","    |   |"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","\\   ^   ^   /","      D","",""],["*","","            +","","",".",""]],"HYPE_B":[["  (O)_|_(O)","","","","","","   _/   \\_"],["","   .-'''-.","\\ /       \\ /"," |         |"," |         |","  \\_______/",""],["","            o","","    *   *","      O","",""],["            *","+","","","","            .",""]],"DANCE_A":[["  (O)_|_(O)","","","","","","   _/    '-_"],["","   .-'''-.","  /       \\"," |         |"," |         |","  \\_______/",""],["","","","\\   ^   ^   /","      D","",""],["","","","","","",""]],"DANCE_B":[["  (O)_|_(O)","","","","",""," _-'    \\_"],["","   .-'''-.","  /       \\"," |         |","<|         |>","  \\_______/",""],["","","","    ^   ^","      o","",""],["","","","","","",""]],"DANCE_C":[["  (O)_|_(O)","","","","","","    |   |"],["","   .-'''-.","\\ /       \\ /"," |         |"," |         |","  \\_______/",""],["","o           o","","    >   <","      D","",""],["","","","","","",""]]};
+  var INK = ["#9a9aa0", "#ffc266", "#fff", "#19c3f3"];
+  // The GHOST LINK ghost and his moves, the same ones as ghostlink.cold.fyi.
+  var BODY = { n: ["|      | ", "|      | "], hr: ["|      | ", " |      |"], hl: [" |      |", "|      | "], up: ["|      |/", "|      | "], out: ["|      |-", "|      | "], dn: ["|      | ", "|      |\\"] };
+  var HEM = { n: " \\/\\/\\/  ", f: " /\\/\\/\\  ", r: "  \\/\\/\\/ ", l: "\\/\\/\\/   ", k: " \\/\\/\\/\\_", w: " \\_/\\_/  " };
+  var CALM = [[{ y: 1 }, {}, {}, {}], [{ r: -4, x: -1 }, { r: 4, x: 1 }], [{ x: -2, h: "r" }, { x: -1 }, { x: 2, h: "l" }, { x: 1 }]];
+  var BIGM = [[{ y: -8, h: "f" }, { y: 0, h: "k" }], [{ b: "out" }, { b: "up" }, { b: "dn" }, { b: "up" }], [{ x: -3, h: "r", r: -3, b: "hr" }, { x: 3, h: "l", r: 3, b: "hl" }]];
   var tick = {}, ghost = {}, t0 = performance.now();
 
   function rnd(i) { var x = Math.sin(i * 127.1 + 11.7) * 43758.5; return x - Math.floor(x); }
@@ -277,12 +286,14 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     var sp = wide ? 46 : 24, gap = wide ? 12 : 6;
     booth.spk = [{ x: booth.x - gap - sp, y: 1, w: sp, h: booth.h * 0.72 }, { x: booth.x + bw + gap, y: 1, w: sp, h: booth.h * 0.72 }];
     blocks.push(booth, booth.spk[0], booth.spk[1]);
-    // TICK works the floor by the booth
-    var tf = W > 700 ? 13 : 9, tw = tf * 0.6 * 9, th = tf * 1.05 * 7;
-    tick = { f: tf, w: tw, h: th, x: wide ? Math.min(blocks[2].x + blocks[2].w + 40, W - 64 - tw) : W - tw - 52, y: wide ? 62 : sign.y + sign.h + 10 };
+    // TICK works the floor by the booth (13 x 7 characters)
+    var tc = W > 700 ? 8 : 5, tw = tc * 13, th = tc * 1.75 * 7;
+    tick = { c: tc, w: tw, h: th, x: wide ? Math.min(blocks[2].x + blocks[2].w + 36, W - 60 - tw) : W / 2 - tw / 2, y: wide ? 54 : sign.y + sign.h + 10 };
+    var gf = W > 700 ? 19 : 12; ghost = { f: gf, w: gf * 0.6 * 9, h: gf * 5 };
+    // a phone on its side has no room for the ghost below TICK: they stand side by side
+    ghost.side = !wide && W > 600 && H - tick.y - th - 76 - ghost.h < 0; if (ghost.side) tick.x = W / 2 - tw - 34;
     blocks.push(tick);
-    ghost = { f: tf, w: tf * 0.6 * 8, h: tf * 1.05 * 5 };
-    lasers = [{ x: booth.x + 8, y: booth.h + 3 }, { x: booth.x + bw - 8, y: booth.h + 3 }];
+    lasers = [{ x: booth.x + 8, y: booth.h + 3 }, { x: booth.x + bw - 8, y: booth.h + 3 }]; puffs = [];
     jets = [blocks[1], blocks[2]].map(function (b) { return { x: b.x + b.w / 2, y: b.y + b.h, on: 0, el: b.el }; });
     // the crowd: staggered rows, nobody standing on a sign
     people = [];
@@ -298,64 +309,98 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     if (still) draw(performance.now());
   }
 
-  function art(lines, x, y, w, f, color, first) {
-    g.font = "700 " + f + "px " + MONO; g.textAlign = "center"; g.textBaseline = "top";
-    lines.forEach(function (l, i) { g.fillStyle = i === 0 && first ? first : color; g.fillText(l, x + w / 2, y + i * f * 1.05); });
-  }
-  function box(x, y, w, h, c, lw) { g.strokeStyle = c; g.lineWidth = lw || 1.5; g.strokeRect(x, y, w, h); }
+  function rr(x, y, w, h, r, c, lw) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fillStyle = "#000"; g.fill(); g.strokeStyle = c || "#fff"; g.lineWidth = lw || 1.5; g.stroke(); }
+  function circ(x, y, r, c, fill) { g.beginPath(); g.arc(x, y, r, 0, 7); if (fill) { g.fillStyle = c; g.fill(); } else { g.strokeStyle = c; g.stroke(); } }
+  function line(x1, y1, x2, y2, c, lw) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
 
-  function deck(x, y, w, h, t, seed) {
-    box(x, y, w, h, "#fff");
-    var sh = h * 0.24, n = Math.floor((w - 8) / 3);
+  function drawTick(t, drop, beat) {
+    var f = still ? "DANCE_C" : drop ? ["DANCE_A", "HYPE_A", "DANCE_C", "DANCE_B", "HYPE_B", "DANCE_C"][beat % 6] : beat % 9 === 4 && t * BPS % 1 < 0.4 ? "BLINK" : ["IDLE", "IDLE", "LOOK_L", "IDLE", "LOOK_R"][(beat >> 3) % 5];
+    g.font = tick.c * 2.5 + "px VT323, " + MONO; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#000"; g.beginPath(); [[1.5, 5.8], [1.5, 3], [3, 1.6], [2.2, 0.2], [10.8, 0.2], [10, 1.6], [11.5, 3], [11.5, 5.8]].forEach(function (q) { g.lineTo(tick.x + q[0] * tick.c, tick.y + q[1] * tick.c * 1.75); }); g.fill();
+    TICK[f].forEach(function (rows, k) { g.fillStyle = INK[k]; rows.forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] !== " ") g.fillText(row[c], tick.x + (c + 0.5) * tick.c, tick.y + (r + 0.5) * tick.c * 1.75); }); });
+  }
+  function drawGhost(x, y, drop, beat) {
+    var bag = drop ? BIGM : CALM, m = bag[(beat >> 4) % bag.length], p = still ? {} : m[beat % m.length], b = BODY[p.b || "n"], f = ghost.f;
+    g.save(); g.translate(x + ghost.w / 2 + (p.x || 0) * f / 20, y + ghost.h + (p.y || 0) * f / 20); g.rotate((p.r || 0) * Math.PI / 180);
+    g.font = "600 " + f + "px " + MONO; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = "#fff";
+    g.fillStyle = "#000"; g.beginPath(); [[0.5, 4.5], [0.5, 2], [1.4, 1], [2.4, 0.3], [5.6, 0.3], [6.6, 1], [7.5, 2], [7.5, 4.5]].forEach(function (q) { g.lineTo(-ghost.w / 2 + q[0] * f * 0.6, (q[1] - 5) * f); }); g.fill(); g.fillStyle = "#fff";
+    ["  .--.", " / oo \\", b[0], b[1], HEM[p.h || "n"]].forEach(function (s, i) { g.fillText(s, -ghost.w / 2, (i - 4.5) * f); });
+    g.restore();
+  }
+
+  var PADS = ["#19c3f3", "#ff6ec7", "#ff3b30", "#ff9f1c", "#1ed760", "#a78bff", "#ff3b30", "#1ed760"];
+  function deck(x, y, w, h, t, no) {
+    rr(x, y, w, h, 3);
+    var p = w * 0.09, sw = w - p * 2, sh = h * 0.23, sy = y + p, big = w > 60;
+    g.lineWidth = 1; g.strokeStyle = "#fff"; g.strokeRect(x + p, sy, sw, sh);
+    var n = Math.floor((sw - 4) / 2.5), mid = sy + sh * (big ? 0.4 : 0.5), off = Math.floor(t * 14) + no * 50;
     for (var i = 0; i < n; i++) {
-      var a = Math.abs(Math.sin((i + Math.floor(t * 10) + seed) * 0.7) * Math.sin((i + Math.floor(t * 10) + seed) * 0.23)) * sh * 0.8 + 1;
-      g.fillStyle = "#19c3f3"; g.fillRect(x + 4 + i * 3, y + 3 + sh / 2 - a / 2, 2, a);
+      var k = i + off, a = (0.25 + 0.75 * Math.abs(Math.sin(k * 0.11) * Math.cos(k * 0.043))) * (0.45 + 0.55 * rnd(k % 997)) * sh * (big ? 0.62 : 0.8);
+      g.fillStyle = i < n / 2 ? "#167f86" : "#2fe6d6"; g.fillRect(x + p + 2 + i * 2.5, mid - a / 2, 1.5, a);
     }
-    var r = Math.min(w * 0.36, (h - sh - 10) / 2), cx = x + w / 2, cy = y + sh + 5 + (h - sh - 5) / 2;
-    g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
-    g.strokeStyle = "#19c3f3"; g.beginPath(); g.arc(cx, cy, r * 0.42, 0, 7); g.stroke();
-    var k = t * 3.4 + seed; g.strokeStyle = "#fff"; g.beginPath(); g.moveTo(cx + Math.cos(k) * r * 0.5, cy + Math.sin(k) * r * 0.5); g.lineTo(cx + Math.cos(k) * r * 0.9, cy + Math.sin(k) * r * 0.9); g.stroke();
+    g.fillStyle = "#fff"; g.fillRect(x + w / 2 - 0.5, sy + 1, 1, sh * (big ? 0.72 : 0.9));
+    if (big) { g.font = "7px " + BIG; g.textBaseline = "alphabetic"; g.textAlign = "left"; g.fillText(no, x + p + 3, sy + sh - 2); g.textAlign = "right"; g.fillText("142.0", x + w - p - 2, sy + sh - 2); }
+    for (i = 0; i < 8; i++) { g.fillStyle = PADS[(i + no * 3) % 8]; g.fillRect(x + p + i * sw / 8 + 0.5, sy + sh + h * 0.03, sw / 8 - 1.5, Math.max(1.5, h * 0.022)); }
+    var r = w * 0.33, cx = x + w * 0.46, cy = y + h * 0.63, a0 = t * 3.5 + no;
+    g.lineWidth = big ? 1.5 : 1; circ(cx, cy, r, "#fff"); g.lineWidth = 0.8; circ(cx, cy, r * 0.82, "#fff");
+    if (big) for (i = 0; i < 32; i++) { var q = i * Math.PI / 16 + a0; line(cx + Math.cos(q) * r * 0.84, cy + Math.sin(q) * r * 0.84, cx + Math.cos(q) * r * 0.94, cy + Math.sin(q) * r * 0.94, "#fff", 0.6); }
+    g.lineWidth = big ? 2 : 1.2; circ(cx, cy, r * 0.36, "#2fe6d6"); line(cx + Math.cos(a0) * r * 0.08, cy + Math.sin(a0) * r * 0.08, cx + Math.cos(a0) * r * 0.27, cy + Math.sin(a0) * r * 0.27, "#fff", 1.2);
+    line(x + w * 0.9, y + h * 0.42, x + w * 0.9, y + h * 0.94, "#9a9aa0", 1); g.fillStyle = "#fff"; g.fillRect(x + w * 0.9 - 3, y + h * 0.7, 6, 3);
+    g.lineWidth = 1; circ(x + w * 0.12, y + h * 0.86, w * 0.05, "#ff9f1c"); circ(x + w * 0.12, y + h * 0.945, w * 0.05, "#1ed760", true);
+  }
+  function mixer(x, y, w, h, t, drop) {
+    rr(x, y, w, h, 3);
+    for (var c = 0; c < 4; c++) {
+      var kx = x + w * (0.14 + c * 0.24);
+      for (var r = 0; r < 4; r++) { var ky = y + h * (0.11 + r * 0.107), kr = Math.max(1.4, w * 0.05), q = -1.57 + (rnd(r * 4 + c) - 0.5) * 3; g.lineWidth = 0.9; circ(kx, ky, kr, "#fff"); line(kx, ky, kx + Math.cos(q) * kr, ky + Math.sin(q) * kr, "#fff", 0.8); }
+      var fy = y + h * 0.54, fh = h * 0.3, on = c < 2, lv = on ? (drop ? 0.75 : 0.45) + 0.25 * Math.abs(Math.sin(t * 7 + c)) : 0.1;
+      line(kx - w * 0.03, fy, kx - w * 0.03, fy + fh, "#77777d", 0.8); g.fillStyle = "#fff"; g.fillRect(kx - w * 0.03 - 2.5, fy + fh * (on ? 0.12 : 0.9), 5, 2);
+      for (var i = 0; i < 10; i++) { g.fillStyle = i / 10 < lv ? (i > 8 ? "#ff3b30" : i > 6 ? "#ff9f1c" : "#1ed760") : "#26262a"; g.fillRect(kx + w * 0.06, fy + fh * (0.92 - i * 0.1), Math.max(1.2, w * 0.03), fh * 0.065); }
+    }
+    line(x + w * 0.25, y + h * 0.92, x + w * 0.75, y + h * 0.92, "#77777d", 0.8); g.fillStyle = "#fff"; g.fillRect(x + w * 0.5 - 1.5, y + h * 0.89, 3, h * 0.06);
   }
 
   function drawBooth(t, drop) {
     var b = booth, m = wide ? 12 : 6, top = wide ? 30 : 20, h = b.h - top - m, u = (b.w - m * 5) / 4.1;
     g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.strokeRect(b.x, 1, b.w, b.h - 1);
-    var x = b.x + m;
-    deck(x, top, u * 1.05, h, t, 0); var mx = x + u * 1.05 + m;
-    box(mx, top, u * 0.9, h, "#fff");
-    for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) { g.beginPath(); g.arc(mx + u * 0.9 * (c + 0.5) / 4, top + h * (0.12 + r * 0.14), Math.max(1.2, u * 0.05), 0, 7); g.lineWidth = 1; g.stroke(); }
-    for (c = 0; c < 4; c++) { var fx = mx + u * 0.9 * (c + 0.5) / 4, lv = Math.abs(Math.sin(t * 4 + c)) * (drop ? 1 : 0.6); g.fillStyle = "#333"; g.fillRect(fx - 1, top + h * 0.55, 2, h * 0.36); g.fillStyle = "#1ed760"; g.fillRect(fx - 1, top + h * (0.91 - 0.36 * lv), 2, h * 0.36 * lv); }
-    var dx = mx + u * 0.9 + m; deck(dx, top, u * 1.05, h, t, 40);
+    var x = b.x + m, dw = Math.min(u * 1.05, h * 0.72), gapx = (b.w - m * 2 - dw * 2.95 - u * 1.1) / 3, mx = x + dw + gapx;
+    line(x + dw, top + h * 0.14, mx, top + h * 0.14, "#fff", 1.5); // the link cable
+    deck(x, top, dw, h, t, 1); mixer(mx, top, dw * 0.95, h, t, drop); u = dw;
+    var dx = mx + dw * 0.95 + gapx; deck(dx, top, dw, h, t, 2);
     // the panel, with tonight's real number on it
-    var px = dx + u * 1.05 + m, pw = b.x + b.w - m - px, ph = pw * 0.62, py = top + h - ph;
-    g.fillStyle = left && left <= 5 ? "#e5170f" : left && left <= 10 ? "#7a4d00" : "#000"; g.fillRect(px, py, pw, ph); box(px, py, pw, ph, "#fff");
-    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = Math.round(ph * 0.66) + "px " + BIG;
-    g.fillText(left ? (left > 60 ? Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2) : left) : "10 PM", px + pw / 2, py + ph * 0.55, pw - 6);
+    var px = dx + dw + gapx, pw = b.x + b.w - m - px, ph = pw * 0.62, py = top + h - ph;
+    rr(px, py, pw, ph, 4); g.fillStyle = left && left <= 5 ? "#7d0a06" : left && left <= 10 ? "#7a4d00" : "#0b0b0c"; g.fillRect(px + 3, py + 3, pw - 6, ph - 6);
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = Math.round(ph * 0.62) + "px " + BIG;
+    g.fillText(left ? (left > 60 ? Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2) : left) : "10 PM", px + pw / 2, py + ph * 0.54, pw - 10);
     // the DJ
-    g.font = "700 " + (wide ? 17 : 13) + "px " + MONO; g.fillText(drop ? "\\(o)/" : "(o)", mx + u * 0.45, top / 2 + 2);
+    g.font = "700 " + (wide ? 17 : 13) + "px " + MONO; g.fillText(drop && (still || Math.floor(t * BPS) % 2) ? "\\(o)/" : "(o)", mx + u * 0.47, top / 2 + 2);
     b.spk.forEach(function (s) {
-      box(s.x, s.y, s.w, s.h, "#fff", 2);
+      rr(s.x, s.y, s.w, s.h, 2, "#fff", 2);
       [0.28, 0.7].forEach(function (f, i) { var r0 = s.w * (i ? 0.34 : 0.27), bump = drop ? Math.max(0, Math.sin(t * 13.2)) * 1.5 : 0; g.lineWidth = 1.5; g.beginPath(); g.arc(s.x + s.w / 2, s.y + s.h * f, r0 + bump, 0, 7); g.stroke(); g.beginPath(); g.arc(s.x + s.w / 2, s.y + s.h * f, r0 * 0.35, 0, 7); g.stroke(); });
     });
   }
 
-  var COL = ["#19c3f3", "#ff3b4e", "#a78bff", "#1ed760"], lastDrop = false, lightsEl = club.querySelector(".s-lights");
+  var BPS = 142 / 60 / 2; // the room dances half-time to 142
+  function mix(c, a) { var o = "#"; for (var i = 1; i < 7; i += 2) o += ("0" + Math.round(parseInt(c.substr(i, 2), 16) * a + 235 * (1 - a)).toString(16)).slice(-2); return o; }
+  var COL = ["#ff4a3d", "#19c3f3", "#a78bff", "#1ed760"], lastDrop = false, lightsEl = club.querySelector(".s-lights");
   function draw(now) {
-    var t = (now - t0) / 1000, loop = t % 22, drop = still || (loop > 7 && loop < 16), song = Math.floor(t / 22);
+    var t = Math.max(0, now - t0) / 1000, loop = t % 22, drop = still || (loop > 7 && loop < 16), song = Math.floor(t / 22), beat = Math.floor(t * BPS), beams = [], ink = COL[song % COL.length];
     if (drop !== lastDrop) { lastDrop = drop; lightsEl.classList.toggle("lit", drop && !still); if (drop && !still) jets.forEach(function (j) { j.on = now + 1300; }); }
     g.clearRect(0, 0, W, H);
     // the walls, with the door left open at the bottom
     var d1 = wide ? W * 0.08 : W * 0.03, d2 = wide ? W * 0.15 : W * 0.14;
     g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.moveTo(d2, H - 1); g.lineTo(W - 1, H - 1); g.lineTo(W - 1, 1); g.lineTo(1, 1); g.lineTo(1, H - 1); g.lineTo(d1, H - 1); g.stroke();
     // the ghost drifts about; people make room
-    var fy = booth.h + 60, gx = W / 2 + Math.sin(t * 0.13 + 2) * W * 0.32 - ghost.w / 2, gy = fy + (H - fy - 60 - ghost.h) * (0.5 + 0.5 * Math.sin(t * 0.19 + 1));
-    var gb = { x: gx, y: gy, w: ghost.w, h: ghost.h };
+    var fy = wide ? booth.h + 60 : tick.y + tick.h + 14, amp = Math.min(W * 0.32, W / 2 - 60 - ghost.w / 2);
+    var gx = W / 2 + Math.sin(t * 0.13 + 2) * amp - ghost.w / 2, gy = fy + Math.max(0, H - fy - 62 - ghost.h) * (0.5 + 0.5 * Math.sin(t * 0.19 + 1));
+    if (ghost.side) { gx = W / 2 + 40 + Math.sin(t * 0.4) * 14; gy = tick.y + 8; }
+    var gb = { x: gx, y: gy - ghost.f * 0.4, w: ghost.w, h: ghost.h + ghost.f * 0.4 };
     // lasers, under the people
     if (drop) {
-      g.strokeStyle = COL[song % COL.length]; g.lineWidth = 1; g.globalAlpha = still ? 0.5 : Math.min(1, (loop - 7) * 2, (16 - loop) * 2) * 0.6;
+      g.strokeStyle = ink; g.lineWidth = 1.2; g.globalAlpha = still ? 0.5 : Math.min(1, (loop - 7) * 2, (16 - loop) * 2) * 0.75;
       lasers.forEach(function (l, k) {
         g.save(); g.beginPath(); g.rect(3, l.y, W - 6, H - l.y - 4); g.clip();
-        for (var i = 0; i < 7; i++) { var a = (k ? 1 : -1) * 0.25 + (i - 3) * 0.13 + Math.sin(t * 0.7 + k * 2) * 0.35; g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x + Math.sin(a) * H * 2, l.y + Math.cos(a) * H * 2); g.stroke(); }
+        for (var i = 0; i < 6; i++) { var a = (k ? -1 : 1) * 0.2 + (i - 2.5) * (0.16 + 0.08 * Math.sin(t * 0.9)) + Math.sin(t * 0.7 + k * 2) * 0.3; beams.push([l.x, l.y, Math.sin(a), Math.cos(a)]); g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x + Math.sin(a) * H * 4, l.y + Math.cos(a) * H * 4); g.stroke(); }
         g.restore();
       });
       g.globalAlpha = 1;
@@ -366,20 +411,29 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
     g.font = "700 " + fs + "px " + MONO; g.textAlign = "center"; g.textBaseline = "middle";
     people.forEach(function (p) {
       if (hit(p.b, gb, 4)) return;
-      var up = drop && Math.sin(t * 6.6 + p.r * 2.2) > -0.55 + p.s * 0.5;
+      var up = drop && Math.sin(t * 6.6 + p.r * 2.2) > -0.75 + p.s * 1.7;
       for (var i = 0; i < cheers.length && !up; i++) { var q = Math.hypot(p.x - cheers[i].x, p.y - cheers[i].y), a = (now - cheers[i].t) / 1600; up = Math.abs(q - a * 320) < 70; }
-      g.fillStyle = up ? "#fff" : p.s > 0.6 ? "#b9b9be" : "#77777d";
+      // whoever a beam lands on takes its colour
+      var near = 99; beams.forEach(function (b) { var ex = p.x - b[0], ey = p.y - b[1]; near = Math.min(near, Math.abs(ex * b[3] - ey * b[2])); });
+      g.fillStyle = near < 16 ? mix(ink, near < 7 ? 1 : (16 - near) / 9) : up ? "#dcdce0" : p.s > 0.6 ? "#a5a5ab" : "#77777d";
       g.fillText(up ? "\\o/" : "o", p.x, p.y + (still ? 0 : Math.sin(t * 6.6 + p.r * 6) * (drop ? 2 : 1)));
     });
-    art(GHOST, gx, gy, ghost.w, ghost.f, "#fff");
-    art(drop ? TICKUP : TICK, tick.x, tick.y + (still ? 0 : Math.sin(t * 6.6) * 1.5), tick.w, tick.f, "#ffc266", "#9a9aa0");
-    // CO2
-    jets.forEach(function (j) {
+    // CO2: a hard jet out of the nozzle that slows, spreads and hangs
+    var dt = Math.min(60, now - (draw.last || now)); draw.last = now;
+    var D = wide ? Math.min(H - 110, 330) : H * 0.5, S = wide ? 46 : 26, aim = wide ? 0 : 0.42;
+    jets.forEach(function (j, k) {
       var on = now < j.on; j.el.classList.toggle("lit", on);
-      if (on) for (var i = 0; i < 14; i++) puffs.push({ x: j.x, y: j.y + 4, vx: (Math.random() - 0.5) * 1.8, vy: 3 + Math.random() * 5, a: 1, s: 2 + Math.random() * 4 });
+      if (on) for (var n = dt * (wide ? 0.42 : 0.26) + Math.random(); n >= 1; n--) puffs.push({ k: k, t: now - Math.random() * dt, d: 0.55 + Math.random() * 0.45, u: Math.random() + Math.random() + Math.random() - 1.5, s: Math.random(), l: 1100 + Math.random() * 900 });
     });
-    puffs = puffs.filter(function (p) { return p.a > 0.04 && p.y < H - 50; });
-    puffs.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy *= 0.95; p.a *= 0.945; p.s += 0.12; g.fillStyle = "rgba(255,255,255," + p.a.toFixed(2) + ")"; g.beginPath(); g.arc(p.x, p.y, p.s / 2, 0, 7); g.fill(); });
+    puffs = puffs.filter(function (p) { return now - p.t < p.l; });
+    puffs.forEach(function (p) {
+      var a = (now - p.t) / 1000, e = (1 - Math.exp(-3 * a)) * p.d, life = (now - p.t) / p.l, j = jets[p.k], y = e * D, x = p.u * S * Math.pow(e, 1.15) * 1.6 + (p.k ? -1 : 1) * aim * y;
+      var v = Math.round((1 - Math.max(0, life - 0.35) / 0.65) * (150 + p.s * 105));
+      g.fillStyle = "rgba(" + v + "," + v + "," + v + "," + (1 - Math.pow(life, 3)).toFixed(2) + ")"; g.beginPath(); g.arc(j.x + x, j.y + 5 + y, (wide ? 1 : 0.8) + e * (1 + p.s * 2.4) * (wide ? 1 : 0.7), 0, 7); g.fill();
+    });
+    // the two of them stand in front of it all
+    drawGhost(gx, gy, drop, beat);
+    drawTick(t, drop, beat);
   }
 
   // tap the floor and hands go up around you; tap CO2 and it goes off
@@ -390,7 +444,7 @@ h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(club);
   function loop(now) { if (seen && now - last > 32) { last = now; draw(now); } requestAnimationFrame(loop); }
   layout(); addEventListener("resize", layout);
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("700 14px 'JetBrains Mono'"), document.fonts.load("20px 'Bebas Neue'")]).then(layout, layout);
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("700 14px 'JetBrains Mono'"), document.fonts.load("600 14px 'JetBrains Mono'"), document.fonts.load("20px VT323"), document.fonts.load("20px 'Bebas Neue'")]).then(layout, layout);
   if (!still) requestAnimationFrame(loop);
 })();
 </script>
