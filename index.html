@@ -8,217 +8,390 @@
 <link rel="canonical" href="https://club.cold.fyi/">
 <meta property="og:title" content="club.cold.fyi - for people who work shows">
 <meta property="og:description" content="The booth, the lights, the promo and the deal. Tools from Third Polar Arch for DJs, promoters, crews and venues.">
+<meta property="og:url" content="https://club.cold.fyi/">
+<meta property="og:image" content="https://club.cold.fyi/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A club from above, drawn in white lines: the booth, the crowd with hands up, lasers and CO2">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #000; --panel: #0b0b0d; --key: #1c1c1f; --key-hi: #262629;
-  --fg: #fff; --dim: #8a8a90; --line: #1f1f23;
-  --amber: #ffb000; --red: #ff3b3b; --green: #3ddc84; --cyan: #7fd1ff;
-  --big: "Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif;
-  --term: "VT323", ui-monospace, "SF Mono", Menlo, monospace;
-}
+:root { --bg:#000; --fg:#fff; --dim:#9a9aa0; --line:#fff; --soft:#2a2a2e; --amber:#ffc266; --red:#e5170f; --green:#1ed760; --cyan:#19c3f3;
+  --big:"Bebas Neue","Oswald",Impact,"Arial Narrow",sans-serif; --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace; }
 * { box-sizing: border-box; }
-html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 400 20px/1.25 var(--term); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--mono); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
 
-/* THE PANEL: a booth screen with the countdown frame */
-.panel { position: relative; margin: 20px auto 0; background: var(--panel); border-radius: 18px; padding: 18px 26px 0; box-shadow: 0 0 0 1px #222 inset, 0 30px 80px rgba(0,0,0,.6); overflow: hidden; }
-.panel::after { content: ""; position: absolute; inset: 0; border-radius: 18px; pointer-events: none; box-shadow: inset 0 0 0 4px var(--frame, var(--amber)); opacity: var(--frameop, 0); transition: opacity .4s; }
-.hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font: 400 clamp(20px, 3vw, 30px)/1 var(--big); letter-spacing: .02em; }
-.hdr .mid { font-variant-numeric: tabular-nums; }
-.hdr .rt { color: var(--dim); white-space: nowrap; }
-.dot { display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: var(--green); margin-left: .35em; vertical-align: .08em; }
-.main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px 0 4px; }
-.num { font: 400 clamp(120px, 30vw, 300px)/.82 var(--big); text-align: center; font-variant-numeric: tabular-nums; margin: 8px 0 0; }
-.l1 { font: 400 clamp(22px, 3.6vw, 40px)/1 var(--big); text-align: center; margin: 6px 0 0; }
-.l2 { font: 400 clamp(18px, 2.6vw, 28px)/1.1 var(--big); text-align: center; color: var(--dim); margin: 6px 0 10px; }
-.l1.ten { color: var(--amber); } .l1.five, .num.five { color: var(--red); }
-.tick { font: 400 clamp(13px, 1.6vw, 18px)/1.05 var(--term); white-space: pre; margin: 0; }
-.tick .ey { color: var(--cyan); }
-.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; border-top: 2px solid var(--red); padding: 10px 0 12px; }
-.strip b { display: block; font: 400 clamp(16px, 2vw, 22px)/1 var(--big); color: var(--dim); letter-spacing: .02em; }
-.strip span { display: block; font: 400 clamp(22px, 3vw, 34px)/1.05 var(--big); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 0 0 18px; }
-.key { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 58px; padding: 6px 8px; border-radius: 10px; background: var(--key); font: 400 clamp(18px, 2.2vw, 26px)/1 var(--big); letter-spacing: .02em; transition: background .12s, transform .08s; }
-.key:hover { background: var(--key-hi); } .key:active { transform: scale(.98); }
-.key.a { color: var(--amber); } .key.c { color: var(--cyan); } .key.g { color: var(--green); } .key.r { color: var(--red); }
+/* THE CLUB, from above. The signs on the walls are the menu; the canvas reads where they are and keeps the crowd off them. */
+.club { position: relative; margin-top: 16px; height: clamp(360px, 60vh, 620px); touch-action: manipulation; }
+.club canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+.sign { position: absolute; display: flex; align-items: center; justify-content: center; margin: 0; padding: 2px 0 0; background: #000; color: #fff; border: 2px solid #fff; border-radius: 0; font: 400 22px/1 var(--big); letter-spacing: .02em; white-space: nowrap; }
+a.sign, button.sign { cursor: pointer; transition: background .12s, color .12s; }
+a.sign:hover, button.sign:hover, .sign.lit { background: #fff; color: #000; }
+.up { writing-mode: vertical-rl; transform: rotate(180deg); padding: 0 2px 0 0; }
+.s-booth { top: 32%; left: 50%; width: 132px; height: 44px; margin-left: -66px; }
+.s-co1, .s-co2 { top: 0; width: 72px; height: 44px; } .s-co1 { left: 20%; } .s-co2 { right: 20%; }
+.s-bar { left: 0; top: 30%; width: 44px; height: 40%; color: var(--dim); }
+.s-deal { right: 0; top: 32%; width: 44px; height: 36%; }
+.s-after { right: 0; top: 0; width: 100px; height: 44px; }
+.s-promo { bottom: 0; left: 24%; width: 140px; height: 44px; } .s-lights { bottom: 0; right: 24%; width: 140px; height: 44px; }
 
-.intro { padding: 34px 0 8px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: end; }
-.intro h1 { font: 400 clamp(54px, 10vw, 120px)/.85 var(--big); margin: 0; }
-.intro h1 em { font-style: normal; color: var(--amber); }
-.intro p { margin: 0; color: #cfcfd4; font-size: 22px; }
+/* the caption bar */
+.cap { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px 32px; align-items: center; padding: 18px 0 40px; border-top: 2px solid var(--soft); margin-top: 16px; position: relative; }
+.cap::before { content: ""; position: absolute; top: -2px; left: 0; height: 2px; width: var(--night, 0%); background: var(--red); }
+h1 { margin: 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
+.when { margin: 6px 0 0; color: var(--dim); font-size: 15px; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 4px 24px 0; border: 2px solid #fff; font: 400 26px/1 var(--big); letter-spacing: .02em; transition: background .12s, color .12s; }
+@media (hover: hover) { .btn:hover { background: #fff; color: #000; } }
+.btn.red { background: var(--red); border-color: var(--red); } @media (hover: hover) { .btn.red:hover { background: #000; color: #fff; } }
+.btn.white { background: #fff; color: #000; } @media (hover: hover) { .btn.white:hover { background: #000; color: #fff; } }
 
-/* the running order, as a LINEUP BOARD */
-.board { padding: 20px 0 10px; }
-.room { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--line); padding: 26px 0 8px; scroll-margin-top: 16px; }
-.room h2 { margin: 0; font: 400 clamp(30px, 4.4vw, 48px)/1 var(--big); }
-.room small { color: var(--dim); font-size: 20px; }
-.rows { list-style: none; margin: 0; padding: 0; }
-.row a { display: grid; grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1.25fr) 34px; gap: 4px 22px; align-items: center; padding: 14px 12px; border-bottom: 1px solid var(--line); border-radius: 8px; transition: background .12s; }
-.row a:hover, .row a:focus-visible { background: #101013; }
-.row .t { font: 400 28px/1 var(--big); color: var(--dim); font-variant-numeric: tabular-nums; }
-.row .n { font: 400 clamp(30px, 3.6vw, 44px)/.95 var(--big); }
-.row .b { color: #bdbdc3; }
-.row .b i { font-style: normal; display: block; color: var(--cyan); font-size: 18px; margin-top: 2px; }
-.row .go { font: 400 30px/1 var(--big); color: var(--dim); text-align: right; transition: transform .12s, color .12s; }
-.row a:hover .go { color: var(--amber); transform: translateX(3px); }
-.row.on a { background: rgba(255,176,0,.07); box-shadow: inset 4px 0 0 var(--amber); }
-.row.on .t, .row.on .n { color: var(--amber); }
-.row.past .n, .row.past .t { color: #5d5d63; }
-.tag { display: inline-block; font: 400 18px/1 var(--big); padding: 3px 7px 1px; border-radius: 5px; vertical-align: .35em; margin-left: 10px; color: #000; background: var(--green); }
-.tag.soon { background: var(--amber); }
-.duo { margin: 14px 0 0; padding: 14px 16px; border: 1px dashed #2c2c31; border-radius: 10px; color: var(--dim); }
-.duo b { color: var(--fg); font-weight: 400; }
+/* each room: a line-drawn box with its sign on the wall */
+.room { position: relative; border: 2px solid #fff; margin-top: 40px; padding: 0 24px 20px; scroll-margin-top: 16px; }
+.room h2 { display: inline-block; margin: 0 0 0 -24px; padding: 10px 18px 6px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; font: 400 34px/1 var(--big); }
+.sub { display: inline-block; margin: 0 0 0 18px; color: var(--dim); font-size: 15px; vertical-align: 8px; }
+.list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 32px; }
+.list a { display: block; height: 100%; padding: 16px 0 18px; }
+.list b { display: block; font: 400 34px/1 var(--big); }
+.list span { display: block; color: #cfcfd4; font-size: 15px; margin-top: 4px; }
+.list b .tag { display: inline-block; font: 400 20px/1 var(--big); color: #000; background: var(--green); padding: 4px 8px 1px; margin: 0 0 0 10px; vertical-align: 5px; }
+.list b .tag.soon { background: var(--amber); }
+.list i, .site { display: block; font-style: normal; color: var(--cyan); font-size: 14px; margin-top: 6px; }
+.list a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-.foot { padding: 40px 0 64px; margin-top: 40px; border-top: 2px solid var(--line); color: var(--dim); font-size: 19px; }
-.foot p { margin: 0 0 6px; }
-.foot a { color: var(--fg); } .foot a:hover { color: var(--amber); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 24px; }
+.kit { scroll-margin-top: 16px; display: flex; flex-direction: column; min-width: 0; }
+.pic { height: 270px; display: flex; align-items: center; justify-content: center; }
+.pic img { display: block; max-width: 100%; height: auto; max-height: 100%; border: 2px solid #fff; border-radius: 12px; }
+.pic svg { display: block; width: 100%; max-width: 380px; height: 100%; }
+.kit h3 { margin: 18px 0 0; font: 400 48px/.95 var(--big); }
+.kit p { margin: 6px 0 0; color: #cfcfd4; } .kit .site { color: var(--cyan); }
+.kit .go { margin-top: 18px; } .kit .btn { flex: 1 1 200px; }
+.duo { margin: 24px 0 0; padding-top: 16px; border-top: 2px solid var(--soft); color: var(--dim); } .duo b { color: #fff; font-weight: 400; }
+.want { margin: 24px 0 0; font: 400 clamp(40px, 5.4vw, 72px)/.92 var(--big); }
+.wantp { margin: 8px 0 0; color: #cfcfd4; }
 
-@media (max-width: 760px) {
-  .panel { padding: 14px 16px 0; border-radius: 14px; }
-  .main { grid-template-columns: 1fr; }
-  .tick { display: none; }
-  .hdr .rt span { display: none; }
-  .strip { grid-template-columns: 1fr 1fr; } .strip div:nth-child(3) { display: none; }
-  .keys { grid-template-columns: repeat(3, minmax(0, 1fr)); } .keys .key:nth-child(n+4) { display: none; }
-  .intro { grid-template-columns: 1fr; gap: 14px; }
-  .row a { grid-template-columns: 62px minmax(0, 1fr) 22px; padding: 12px 6px; }
-  .row .b { grid-column: 2 / 3; }
-  .row .go { grid-row: 1; grid-column: 3; }
+.want + .wantp + .pair { margin-top: 0; }
+.info { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.info label { display: block; font: 400 20px/1 var(--big); }
+.info .wide { grid-column: 1 / -1; }
+.info input, .info select { display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 12px; background: #000; color: #fff; border: 2px solid #6a6a70; border-radius: 0; font: 400 16px/1 var(--mono); appearance: none; -webkit-appearance: none; }
+.info select { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
+.info [aria-invalid="true"] { border-color: #ff5a50; }
+.info .btn { width: 100%; cursor: pointer; color: #fff; border-radius: 0; }
+.info .btn:disabled { opacity: .5; }
+.info .trap { position: absolute; left: -9999px; }
+.kit .info p { margin: 0; font-size: 14px; color: var(--dim); } .kit .info p.bad { color: #ff7a70; } .info p a { color: #fff; text-decoration: underline; }
+.info.done > :not(p) { display: none; } .kit .info.done p { font: 400 34px/1 var(--big); color: var(--green); }
+
+.foot { padding: 40px 0 64px; color: var(--dim); font-size: 14px; }
+.foot p { margin: 0 0 8px; } .foot a { color: #fff; } .foot a:hover { text-decoration: underline; }
+@media (max-width: 1140px) {
+  .s-co1, .s-co2 { width: 44px; } .s-co1 { left: 0; } .s-co2 { right: 0; }
+  .s-after { top: auto; bottom: 0; right: 0; width: 25%; } .s-promo { left: 17%; width: 27%; } .s-lights { right: 27%; width: 27%; }
+  .s-bar, .s-deal { width: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 1000px) { .cap { grid-template-columns: 1fr; padding-bottom: 24px; } }
+@media (max-width: 760px) {
+  .club { height: clamp(330px, 52vh, 460px); }
+  .sign { font-size: 19px; }
+  .s-booth { width: 108px; margin-left: -54px; top: 30%; }
+  .btn { flex: 1 1 140px; padding: 4px 12px 0; font-size: 24px; }
+  .room { padding: 0 16px 14px; } .room h2 { margin-left: -16px; }
+  .pair { grid-template-columns: 1fr; } .pic { height: auto; } .pic svg { height: 220px; }
+}
+@media (max-width: 420px) { .sub { display: block; margin: 12px 0 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <section class="panel" id="panel" aria-label="A booth screen counting down to tonight's hard stop">
-    <div class="hdr"><span>CLUB</span><span class="mid" id="clock">--:--</span><span class="rt"><span>THIRD POLAR ARCH</span><i class="dot" aria-hidden="true"></i></span></div>
-    <div class="main">
-      <div>
-        <p class="num" id="num">--</p>
-        <p class="l1" id="l1">MINUTES TO HARD STOP</p>
-        <p class="l2" id="l2">FOR PEOPLE WHO WORK SHOWS</p>
-      </div>
-<pre class="tick" aria-hidden="true">  <span class="ey">(o)_|_(o)</span>
- /         \
-|   o   o   |
-|     v     |
- \_________/
-   _/   \_</pre>
+<header class="wrap">
+  <nav class="club" id="club" aria-label="The club from above. The signs on the walls are the menu.">
+    <canvas id="floor" aria-hidden="true"></canvas>
+    <a class="sign s-booth" href="#booth">THE BOOTH</a>
+    <button class="sign s-co1" type="button" data-co2 aria-label="Fire the left CO2">CO2</button>
+    <button class="sign s-co2" type="button" data-co2 aria-label="Fire the right CO2">CO2</button>
+    <a class="sign s-after" href="#afters">AFTERS</a>
+    <span class="sign s-bar up" aria-hidden="true">BAR</span>
+    <a class="sign s-deal up" href="#deal">THE DEAL</a>
+    <a class="sign s-promo" href="#promo">THE PROMO</a>
+    <a class="sign s-lights" href="#lights">THE LIGHTS</a>
+  </nav>
+  <div class="cap" id="cap">
+    <div>
+      <h1>FOR PEOPLE WHO WORK SHOWS.</h1>
+      <p class="when" id="when">Doors 10 PM. Hard stop 2 AM.</p>
     </div>
-    <div class="strip">
-      <div><b>ON NOW</b><span id="onnow">DOORS</span></div>
-      <div><b>NEXT UP</b><span id="nextup">HARD STOP</span></div>
-      <div><b>TONIGHT</b><span>19 SITES</span></div>
+    <div class="go">
+      <a class="btn red" href="#panel-info">GET PANEL INFO</a>
+      <a class="btn white" href="https://ghostlink.cold.fyi/?from=club#waitlist">GET BOX INFO</a>
     </div>
-    <nav class="keys" aria-label="Jump to a room">
-      <a class="key a" href="#booth">THE BOOTH</a>
-      <a class="key c" href="#lights">THE LIGHTS</a>
-      <a class="key g" href="#promo">THE PROMO</a>
-      <a class="key" href="#deal">THE DEAL</a>
-      <a class="key r" href="#afters">AFTERS</a>
-    </nav>
-  </section>
+  </div>
+</header>
 
-  <section class="intro">
-    <h1>FOR PEOPLE WHO <em>WORK</em> SHOWS.</h1>
-    <p>The booth, the lights, the promo and the deal. Third Polar Arch makes tools for DJs, promoters, crews and venues. Tonight's running order is below.</p>
-  </section>
-
-  <main class="board" aria-label="Running order">
-    <div class="room" id="booth"><h2>THE BOOTH</h2><small>run the night</small></div>
-    <ul class="rows">
-      <li class="row"><a href="https://hardstop.cold.fyi"><span class="t">22:00</span><span class="n">HARD STOP</span><span class="b">Countdown and comms panel for the DJ booth, plus the app that runs the night.<i>hardstop.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://ghostlink.cold.fyi"><span class="t">22:00</span><span class="n">GHOST LINK</span><span class="b">A small box for the DJ booth: every deck live on any phone browser. It only listens.<i>ghostlink.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-    </ul>
+<main class="wrap">
+  <section class="room" id="booth" style="margin-top:0">
+    <h2>THE BOOTH</h2><p class="sub">run the night</p>
+    <p class="want">WANT ONE IN YOUR BOOTH?</p>
+    <p class="wantp">Neither is on sale yet. Leave your email and you'll hear first.</p>
+    <div class="pair">
+      <article class="kit" id="panel-info">
+        <div class="pic"><img src="panel.webp" width="800" height="480" alt="The HARD STOP panel: 2:13 hours to music off, who is on now and next, and a TELL PRODUCTION button"></div>
+        <h3>HARD STOP</h3>
+        <p>Countdown and comms panel for the DJ booth, plus the app that runs the night.</p>
+        <a class="site" href="https://hardstop.cold.fyi">hardstop.cold.fyi</a>
+        <form class="info" id="info" action="https://hardstop.cold.fyi/waitlist/" method="get" novalidate>
+          <label class="wide">EMAIL<input id="info-email" type="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>
+          <label>NAME<input id="info-name" type="text" maxlength="100" autocomplete="name" required></label>
+          <label>YOU ARE A<select id="info-role" required><option value="">Pick one</option><option>Venue / club</option><option>Tour manager / production</option><option>DJ</option><option>Promoter</option><option>Sound / lighting tech</option><option>Other</option></select></label>
+          <div class="trap" aria-hidden="true"><label>Website<input id="info-web" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn red wide" type="submit">GET PANEL INFO</button>
+          <p class="wide" id="info-say" role="status">Be first to hear when panels are ready. No spam. <a href="https://hardstop.cold.fyi/privacy/">Privacy</a></p>
+        </form>
+        <div class="go"><a class="btn" href="https://hardstop.cold.fyi/app/">THE APP: FREE</a></div>
+      </article>
+      <article class="kit">
+        <div class="pic"><svg viewBox="0 0 380 250" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" role="img" aria-label="The GHOST LINK box, with its ghost sitting on top">
+          <path d="M30 160 L110 96 H350 L290 160 Z"/><path d="M30 160 H290 V216 H30 Z"/><path d="M290 160 L350 96 V152 L290 216"/>
+          <g stroke-width="2"><rect x="46" y="176" width="26" height="24"/><path d="M52 176v8M57 176v8M62 176v8M67 176v8"/><rect x="96" y="182" width="32" height="11" rx="2"/><rect x="140" y="182" width="32" height="11" rx="2"/><rect x="188" y="182" width="22" height="11" rx="5.5"/></g>
+          <circle cx="268" cy="188" r="4" fill="#1ed760" stroke="none"/>
+          <text x="184" y="145" fill="#fff" stroke="none" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="21" font-style="italic">GHOST LINK</text>
+          <g><path d="M200 114V62c0-42 60-42 60 0v52l-10-13-10 13-10-13-10 13-10-13z" fill="#000"/><circle cx="222" cy="64" r="4"/><circle cx="238" cy="64" r="4"/></g>
+        </svg></div>
+        <h3>GHOST LINK</h3>
+        <p>A small box for the DJ booth: every deck live on any phone browser. It only listens.</p>
+        <a class="site" href="https://ghostlink.cold.fyi">ghostlink.cold.fyi</a>
+        <div class="go"><a class="btn white" href="https://ghostlink.cold.fyi/?from=club#waitlist">GET BOX INFO</a><a class="btn" href="https://ghostlink.cold.fyi">FREE FOR MAC</a></div>
+      </article>
+    </div>
     <p class="duo"><b>Each one works on its own.</b> Together, the booth panel shows the decks too.</p>
-    <ul class="rows">
-      <li class="row"><a href="https://oncue.cold.fyi"><span class="t">22:30</span><span class="n">ON CUE<span class="tag">FREE</span></span><span class="b">An iPhone timing game for show crews: hit the cue, ride the fader.<i>oncue.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
+    <ul class="list">
+      <li><a href="https://oncue.cold.fyi"><b>ON CUE<span class="tag">FREE</span></b><span>An iPhone timing game for show crews: hit the cue, ride the fader.</span><i>oncue.cold.fyi</i></a></li>
     </ul>
-
-    <div class="room" id="lights"><h2>THE LIGHTS</h2><small>look the part</small></div>
-    <ul class="rows">
-      <li class="row"><a href="https://frame.thirdpolararch.com"><span class="t">23:00</span><span class="n">FRAME</span><span class="b">Visuals for DJs and venues: clip packs, live visualizers, VJ tools.<i>frame.thirdpolararch.com</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://softserve.cold.fyi"><span class="t">23:00</span><span class="n">SOFT SERVE<span class="tag">FREE</span></span><span class="b">A Resolume source plugin for Mac: a living gradient you drop into a clip slot.<i>softserve.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://curtain.cold.fyi"><span class="t">23:15</span><span class="n">SAFETY CURTAIN<span class="tag">FREE</span></span><span class="b">A Resolume plugin for Mac that keeps the desktop black through quits, crashes and restarts.<i>curtain.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://boothcam.cold.fyi"><span class="t">23:15</span><span class="n">BOOTHCAM<span class="tag soon">SOON</span></span><span class="b">Phones in the room become live camera sources in Resolume. Waitlist open.<i>boothcam.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://gel.cold.fyi"><span class="t">23:30</span><span class="n">GEL</span><span class="b">Color for lighting designers: what to mix when.<i>gel.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://permit.cold.fyi"><span class="t">00:00</span><span class="n">BUREAU OF EFFECTS REGULATION</span><span class="b">Apply for your RMX-1000 Operator's Permit.<i>permit.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
+  </section>
+  <section class="room" id="lights">
+    <h2>THE LIGHTS</h2><p class="sub">look the part</p>
+    <ul class="list">
+      <li><a href="https://frame.thirdpolararch.com"><b>FRAME</b><span>Visuals for DJs and venues: clip packs, live visualizers, VJ tools.</span><i>frame.thirdpolararch.com</i></a></li>
+      <li><a href="https://softserve.cold.fyi"><b>SOFT SERVE<span class="tag">FREE</span></b><span>A Resolume source plugin for Mac: a living gradient you drop into a clip slot.</span><i>softserve.cold.fyi</i></a></li>
+      <li><a href="https://curtain.cold.fyi"><b>SAFETY CURTAIN<span class="tag">FREE</span></b><span>A Resolume plugin for Mac that keeps the desktop black through quits, crashes and restarts.</span><i>curtain.cold.fyi</i></a></li>
+      <li><a href="https://boothcam.cold.fyi"><b>BOOTHCAM<span class="tag soon">SOON</span></b><span>Phones in the room become live camera sources in Resolume. Waitlist open.</span><i>boothcam.cold.fyi</i></a></li>
+      <li><a href="https://gel.cold.fyi"><b>GEL</b><span>Color for lighting designers: what to mix when.</span><i>gel.cold.fyi</i></a></li>
+      <li><a href="https://permit.cold.fyi"><b>BUREAU OF EFFECTS REGULATION</b><span>Apply for your RMX-1000 Operator's Permit.</span><i>permit.cold.fyi</i></a></li>
     </ul>
-
-    <div class="room" id="promo"><h2>THE PROMO</h2><small>fill the room</small></div>
-    <ul class="rows">
-      <li class="row"><a href="https://darkroom.ad"><span class="t">00:30</span><span class="n">DARKROOM</span><span class="b">Meta ads for music and nightlife.<i>darkroom.ad</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://school.darkroom.ad"><span class="t">01:00</span><span class="n">DARKROOM AD SCHOOL<span class="tag">FREE</span></span><span class="b">Free Meta ads training for music and nightlife.<i>school.darkroom.ad</i></span><span class="go">&rarr;</span></a></li>
+  </section>
+  <section class="room" id="promo">
+    <h2>THE PROMO</h2><p class="sub">fill the room</p>
+    <ul class="list">
+      <li><a href="https://darkroom.ad"><b>DARKROOM</b><span>Meta ads for music and nightlife.</span><i>darkroom.ad</i></a></li>
+      <li><a href="https://school.darkroom.ad"><b>DARKROOM AD SCHOOL<span class="tag">FREE</span></b><span>Free Meta ads training for music and nightlife.</span><i>school.darkroom.ad</i></a></li>
     </ul>
-
-    <div class="room" id="deal"><h2>THE DEAL</h2><small>split it right</small></div>
-    <ul class="rows">
-      <li class="row"><a href="https://copro.cold.fyi"><span class="t">01:30</span><span class="n">CO-PRO CALCULATOR</span><span class="b">Co-promotion deal calculator.<i>copro.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
+  </section>
+  <section class="room" id="deal">
+    <h2>THE DEAL</h2><p class="sub">split it right</p>
+    <ul class="list">
+      <li><a href="https://copro.cold.fyi"><b>CO-PRO CALCULATOR</b><span>Co-promotion deal calculator.</span><i>copro.cold.fyi</i></a></li>
     </ul>
-
-    <div class="room" id="afters"><h2>AFTERS</h2><small>read up on how it all works</small></div>
-    <ul class="rows">
-      <li class="row"><a href="https://showfile.cold.fyi"><span class="t">02:00</span><span class="n">THE SHOW FILE</span><span class="b">How an electronic dance music show gets made.<i>showfile.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://polo.cold.fyi"><span class="t">02:00</span><span class="n">POLO</span><span class="b">How Coachella actually works.<i>polo.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://wristband.cold.fyi"><span class="t">02:00</span><span class="n">THE WRISTBAND</span><span class="b">How music festivals work, from Newport to Tomorrowland.<i>wristband.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://lastcall.cold.fyi"><span class="t">02:00</span><span class="n">LAST CALL</span><span class="b">How nightlife works, from closing-time laws to getting home.<i>lastcall.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://tickets.cold.fyi"><span class="t">02:00</span><span class="n">THE TICKET</span><span class="b">How a concert ticket gets from artist to fan, and who takes a cut on the way.<i>tickets.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://groove.cold.fyi"><span class="t">02:00</span><span class="n">THE GROOVE</span><span class="b">How a vinyl record is made, pressed, played and collected.<i>groove.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
-      <li class="row"><a href="https://flip.cold.fyi"><span class="t">02:00</span><span class="n">THE FLIP</span><span class="b">How sampling works: the breaks, the machines, the law and the money.<i>flip.cold.fyi</i></span><span class="go">&rarr;</span></a></li>
+  </section>
+  <section class="room" id="afters">
+    <h2>AFTERS</h2><p class="sub">read up on how it all works</p>
+    <ul class="list">
+      <li><a href="https://showfile.cold.fyi"><b>THE SHOW FILE</b><span>How an electronic dance music show gets made.</span><i>showfile.cold.fyi</i></a></li>
+      <li><a href="https://polo.cold.fyi"><b>POLO</b><span>How Coachella actually works.</span><i>polo.cold.fyi</i></a></li>
+      <li><a href="https://wristband.cold.fyi"><b>THE WRISTBAND</b><span>How music festivals work, from Newport to Tomorrowland.</span><i>wristband.cold.fyi</i></a></li>
+      <li><a href="https://lastcall.cold.fyi"><b>LAST CALL</b><span>How nightlife works, from closing-time laws to getting home.</span><i>lastcall.cold.fyi</i></a></li>
+      <li><a href="https://tickets.cold.fyi"><b>THE TICKET</b><span>How a concert ticket gets from artist to fan, and who takes a cut on the way.</span><i>tickets.cold.fyi</i></a></li>
+      <li><a href="https://groove.cold.fyi"><b>THE GROOVE</b><span>How a vinyl record is made, pressed, played and collected.</span><i>groove.cold.fyi</i></a></li>
+      <li><a href="https://flip.cold.fyi"><b>THE FLIP</b><span>How sampling works: the breaks, the machines, the law and the money.</span><i>flip.cold.fyi</i></a></li>
     </ul>
-  </main>
+  </section>
+</main>
 
-  <footer class="foot">
+<footer class="foot wrap">
     <p>made with &lt;3 in Boston by <a href="https://thirdpolararch.com">Third Polar Arch</a></p>
     <p><a href="https://thirdpolararch.com/terms">terms</a> &nbsp; <a href="https://thirdpolararch.com/privacy">privacy</a> &nbsp; <a href="https://map.cold.fyi">every site</a></p>
     <p>Third Polar Arch, PO Box 120264, Boston, MA 02112-0264 &nbsp; <a href="mailto:hello@thirdpolararch.com">hello@thirdpolararch.com</a></p>
   </footer>
-</div>
 <script>
-(function(){
-  // the booth screen: tonight runs 10 PM doors to a 2 AM hard stop, in the visitor's own time
-  var $=function(i){return document.getElementById(i)};
-  var rows=[].slice.call(document.querySelectorAll('.row'));
-  var panel=$('panel');
-  function mins(h,m){return ((h+2)%24)*60+m;}  // 22:00 -> 0, 02:00 -> 240
-  function at(r){var t=r.querySelector('.t').textContent.split(':');return mins(+t[0],+t[1]);}
-  function name(r){return r?r.querySelector('.n').firstChild.textContent.trim():null;}
-  function tick(){
-    var d=new Date(), h=d.getHours(), m=d.getMinutes();
-    $('clock').textContent=((h%12)||12)+':'+(m<10?'0':'')+m+(h<12?' AM':' PM');
-    var now=mins(h,m), night=now<240, num=$('num'), l1=$('l1'), l2=$('l2');
-    num.className='num'; l1.className='l1';
-    var on=null, next=null;
-    rows.forEach(function(r){ r.classList.remove('on','past'); var s=at(r); if(night && s<=now) on=r; else if(night && !next && s>now) next=r; });
-    if(night){
-      var left=240-now;
-      num.textContent=left;
-      l1.textContent='MINUTES TO HARD STOP';
-      l2.textContent='MUSIC OFF AT 2:00 AM';
-      if(left<=5){num.classList.add('five');l1.classList.add('five');} else if(left<=10){l1.classList.add('ten');}
-      panel.style.setProperty('--frameop', left<=10?'1':'0');
-      panel.style.setProperty('--frame', left<=5?'var(--red)':'var(--amber)');
-      if(on){ var os=at(on); rows.forEach(function(r){ if(at(r)<os) r.classList.add('past'); }); on.classList.add('on'); }
-    } else {
-      var to=(22*60)-(h*60+m); if(to<0) to+=1440;
-      var hrs=Math.floor(to/60);
-      num.textContent=hrs>0?hrs:to;
-      l1.textContent=hrs>1?'HOURS TO DOORS':hrs===1?'HOUR TO DOORS':'MINUTES TO DOORS';
-      l2.textContent='DOORS 10 PM - HARD STOP 2 AM';
-      panel.style.setProperty('--frameop','0');
-    }
-    $('onnow').textContent=night?(name(on)||'DOORS'):'SOUNDCHECK';
-    $('nextup').textContent=night?(name(next)||'GOODNIGHT'):'DOORS 10 PM';
+(function () {
+  // The panel sign-up goes to the same list as hardstop.cold.fyi's. Fields have no name=, so nothing typed can reach a URL.
+  var f = document.getElementById("info"), say = document.getElementById("info-say");
+  var el = function (k) { return document.getElementById("info-" + k); };
+  function tell(m, bad) { say.textContent = m; say.className = "wide" + (bad ? " bad" : ""); }
+  function thanks() { f.classList.add("done"); tell("YOU'RE ON THE LIST. WE'LL WRITE WHEN PANELS ARE READY."); }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = { name: el("name").value.trim(), email: el("email").value.trim(), role: el("role").value };
+    var wrong = [["email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email), "That email doesn't look right."], ["name", !d.name, "Please add your name."], ["role", !d.role, "Please pick the one closest to you."]];
+    wrong.forEach(function (w) { el(w[0]).setAttribute("aria-invalid", w[1] ? "true" : "false"); });
+    wrong = wrong.filter(function (w) { return w[1]; });
+    if (wrong.length) { tell(wrong[0][2], true); el(wrong[0][0]).focus(); return; }
+    if (el("web").value) return thanks();
+    var b = f.querySelector("button"); b.disabled = true; tell("Sending...");
+    d.updates_ok = true; d.source = "club"; if (location.hostname !== "club.cold.fyi") d.test = true;
+    fetch("https://hardstop-relay.thirdpolararch.workers.dev/site/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
+      .then(function (r) { if (!r.ok) throw 0; thanks(); })
+      .catch(function () { b.disabled = false; tell("That didn't go through. Try again, or sign up at ", true); var a = document.createElement("a"); a.href = "https://hardstop.cold.fyi/waitlist/?src=club"; a.textContent = "hardstop.cold.fyi"; say.appendChild(a); });
+  });
+})();
+(function () {
+  // Tonight runs 10 PM doors to a 2 AM hard stop, in the visitor's own time.
+  var $ = function (i) { return document.getElementById(i); };
+  var left = null; // minutes to the hard stop, or null in the daytime
+  function clock() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes(), now = ((h + 2) % 24) * 60 + m;
+    var t = ((h % 12) || 12) + ":" + (m < 10 ? "0" : "") + m + (h < 12 ? " AM" : " PM");
+    left = now < 240 ? 240 - now : null;
+    $("when").textContent = t + ". " + (left ? left + (left === 1 ? " minute" : " minutes") + " to the hard stop." : "Doors 10 PM. Hard stop 2 AM.");
+    $("cap").style.setProperty("--night", (left ? now / 2.4 : 0) + "%");
   }
-  tick(); setInterval(tick,10000);
+  clock(); setInterval(clock, 5000);
+
+  var club = $("club"), cv = $("floor"), g = cv.getContext("2d");
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace', BIG = '"Bebas Neue", Impact, sans-serif';
+  var W = 0, H = 0, wide = true, fs = 13, people = [], blocks = [], booth, lasers = [], jets = [], puffs = [], cheers = [];
+  var TICK = ["(o)_|_(o)", ".-'''-.", "/       \\", "|  o o  |", "|   v   |", "\\_______/", "_/   \\_"];
+  var TICKUP = ["(o)_|_(o)", ".-'''-.", "/       \\", "|  ^ ^  |", "|   D   |", "\\_______/", "_/   \\_"];
+  var GHOST = [".----.", "/ oo   \\", "|      |", "|      |", "\\/\\/\\/\\/"];
+  var tick = {}, ghost = {}, t0 = performance.now();
+
+  function rnd(i) { var x = Math.sin(i * 127.1 + 11.7) * 43758.5; return x - Math.floor(x); }
+  function hit(a, b, p) { return a.x < b.x + b.w + p && a.x + a.w > b.x - p && a.y < b.y + b.h + p && a.y + a.h > b.y - p; }
+
+  function layout() {
+    var r = club.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height; wide = window.innerWidth > 1140; fs = W > 700 ? 14 : 11;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    blocks = [].map.call(club.querySelectorAll(".sign"), function (e) { var q = e.getBoundingClientRect(); return { x: q.left - r.left, y: q.top - r.top, w: q.width, h: q.height, el: e }; });
+    var sign = blocks[0], bw = wide ? Math.min(380, W * 0.34) : W * (W < 330 ? 0.42 : 0.5);
+    booth = { x: W / 2 - bw / 2, y: 1, w: bw, h: sign.y + 1 };
+    var sp = wide ? 46 : 24, gap = wide ? 12 : 6;
+    booth.spk = [{ x: booth.x - gap - sp, y: 1, w: sp, h: booth.h * 0.72 }, { x: booth.x + bw + gap, y: 1, w: sp, h: booth.h * 0.72 }];
+    blocks.push(booth, booth.spk[0], booth.spk[1]);
+    // TICK works the floor by the booth
+    var tf = W > 700 ? 13 : 9, tw = tf * 0.6 * 9, th = tf * 1.05 * 7;
+    tick = { f: tf, w: tw, h: th, x: wide ? Math.min(blocks[2].x + blocks[2].w + 40, W - 64 - tw) : W - tw - 52, y: wide ? 62 : sign.y + sign.h + 10 };
+    blocks.push(tick);
+    ghost = { f: tf, w: tf * 0.6 * 8, h: tf * 1.05 * 5 };
+    lasers = [{ x: booth.x + 8, y: booth.h + 3 }, { x: booth.x + bw - 8, y: booth.h + 3 }];
+    jets = [blocks[1], blocks[2]].map(function (b) { return { x: b.x + b.w / 2, y: b.y + b.h, on: 0, el: b.el }; });
+    // the crowd: staggered rows, nobody standing on a sign
+    people = [];
+    var cw = fs * 0.6, sx = W > 700 ? 34 : 25, sy = W > 700 ? 25 : 20, i = 0;
+    for (var y = 12 + fs, row = 0; y < H - 14; y += sy, row++) for (var x = 18 + (row % 2) * sx / 2; x < W - 18; x += sx) {
+      i++;
+      var px = x + (rnd(i) - 0.5) * 5, py = y + (rnd(i + 999) - 0.5) * 5, box = { x: px - cw * 1.5, y: py - fs / 2 - 3, w: cw * 3, h: fs + 6 };
+      if (box.x < 8 || box.x + box.w > W - 8 || box.y < 8 || box.y + box.h > H - 8) continue;
+      if (blocks.some(function (b) { return hit(box, b, 5); })) continue;
+      if (y < booth.h + 4) continue; // the wall side of the booth stays clear
+      people.push({ x: px, y: py, b: box, r: rnd(i + 5000), s: rnd(i + 77) });
+    }
+    if (still) draw(performance.now());
+  }
+
+  function art(lines, x, y, w, f, color, first) {
+    g.font = "700 " + f + "px " + MONO; g.textAlign = "center"; g.textBaseline = "top";
+    lines.forEach(function (l, i) { g.fillStyle = i === 0 && first ? first : color; g.fillText(l, x + w / 2, y + i * f * 1.05); });
+  }
+  function box(x, y, w, h, c, lw) { g.strokeStyle = c; g.lineWidth = lw || 1.5; g.strokeRect(x, y, w, h); }
+
+  function deck(x, y, w, h, t, seed) {
+    box(x, y, w, h, "#fff");
+    var sh = h * 0.24, n = Math.floor((w - 8) / 3);
+    for (var i = 0; i < n; i++) {
+      var a = Math.abs(Math.sin((i + Math.floor(t * 10) + seed) * 0.7) * Math.sin((i + Math.floor(t * 10) + seed) * 0.23)) * sh * 0.8 + 1;
+      g.fillStyle = "#19c3f3"; g.fillRect(x + 4 + i * 3, y + 3 + sh / 2 - a / 2, 2, a);
+    }
+    var r = Math.min(w * 0.36, (h - sh - 10) / 2), cx = x + w / 2, cy = y + sh + 5 + (h - sh - 5) / 2;
+    g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
+    g.strokeStyle = "#19c3f3"; g.beginPath(); g.arc(cx, cy, r * 0.42, 0, 7); g.stroke();
+    var k = t * 3.4 + seed; g.strokeStyle = "#fff"; g.beginPath(); g.moveTo(cx + Math.cos(k) * r * 0.5, cy + Math.sin(k) * r * 0.5); g.lineTo(cx + Math.cos(k) * r * 0.9, cy + Math.sin(k) * r * 0.9); g.stroke();
+  }
+
+  function drawBooth(t, drop) {
+    var b = booth, m = wide ? 12 : 6, top = wide ? 30 : 20, h = b.h - top - m, u = (b.w - m * 5) / 4.1;
+    g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.strokeRect(b.x, 1, b.w, b.h - 1);
+    var x = b.x + m;
+    deck(x, top, u * 1.05, h, t, 0); var mx = x + u * 1.05 + m;
+    box(mx, top, u * 0.9, h, "#fff");
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) { g.beginPath(); g.arc(mx + u * 0.9 * (c + 0.5) / 4, top + h * (0.12 + r * 0.14), Math.max(1.2, u * 0.05), 0, 7); g.lineWidth = 1; g.stroke(); }
+    for (c = 0; c < 4; c++) { var fx = mx + u * 0.9 * (c + 0.5) / 4, lv = Math.abs(Math.sin(t * 4 + c)) * (drop ? 1 : 0.6); g.fillStyle = "#333"; g.fillRect(fx - 1, top + h * 0.55, 2, h * 0.36); g.fillStyle = "#1ed760"; g.fillRect(fx - 1, top + h * (0.91 - 0.36 * lv), 2, h * 0.36 * lv); }
+    var dx = mx + u * 0.9 + m; deck(dx, top, u * 1.05, h, t, 40);
+    // the panel, with tonight's real number on it
+    var px = dx + u * 1.05 + m, pw = b.x + b.w - m - px, ph = pw * 0.62, py = top + h - ph;
+    g.fillStyle = left && left <= 5 ? "#e5170f" : left && left <= 10 ? "#7a4d00" : "#000"; g.fillRect(px, py, pw, ph); box(px, py, pw, ph, "#fff");
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = Math.round(ph * 0.66) + "px " + BIG;
+    g.fillText(left ? (left > 60 ? Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2) : left) : "10 PM", px + pw / 2, py + ph * 0.55, pw - 6);
+    // the DJ
+    g.font = "700 " + (wide ? 17 : 13) + "px " + MONO; g.fillText(drop ? "\\(o)/" : "(o)", mx + u * 0.45, top / 2 + 2);
+    b.spk.forEach(function (s) {
+      box(s.x, s.y, s.w, s.h, "#fff", 2);
+      [0.28, 0.7].forEach(function (f, i) { var r0 = s.w * (i ? 0.34 : 0.27), bump = drop ? Math.max(0, Math.sin(t * 13.2)) * 1.5 : 0; g.lineWidth = 1.5; g.beginPath(); g.arc(s.x + s.w / 2, s.y + s.h * f, r0 + bump, 0, 7); g.stroke(); g.beginPath(); g.arc(s.x + s.w / 2, s.y + s.h * f, r0 * 0.35, 0, 7); g.stroke(); });
+    });
+  }
+
+  var COL = ["#19c3f3", "#ff3b4e", "#a78bff", "#1ed760"], lastDrop = false, lightsEl = club.querySelector(".s-lights");
+  function draw(now) {
+    var t = (now - t0) / 1000, loop = t % 22, drop = still || (loop > 7 && loop < 16), song = Math.floor(t / 22);
+    if (drop !== lastDrop) { lastDrop = drop; lightsEl.classList.toggle("lit", drop && !still); if (drop && !still) jets.forEach(function (j) { j.on = now + 1300; }); }
+    g.clearRect(0, 0, W, H);
+    // the walls, with the door left open at the bottom
+    var d1 = wide ? W * 0.08 : W * 0.03, d2 = wide ? W * 0.15 : W * 0.14;
+    g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.moveTo(d2, H - 1); g.lineTo(W - 1, H - 1); g.lineTo(W - 1, 1); g.lineTo(1, 1); g.lineTo(1, H - 1); g.lineTo(d1, H - 1); g.stroke();
+    // the ghost drifts about; people make room
+    var fy = booth.h + 60, gx = W / 2 + Math.sin(t * 0.13 + 2) * W * 0.32 - ghost.w / 2, gy = fy + (H - fy - 60 - ghost.h) * (0.5 + 0.5 * Math.sin(t * 0.19 + 1));
+    var gb = { x: gx, y: gy, w: ghost.w, h: ghost.h };
+    // lasers, under the people
+    if (drop) {
+      g.strokeStyle = COL[song % COL.length]; g.lineWidth = 1; g.globalAlpha = still ? 0.5 : Math.min(1, (loop - 7) * 2, (16 - loop) * 2) * 0.6;
+      lasers.forEach(function (l, k) {
+        g.save(); g.beginPath(); g.rect(3, l.y, W - 6, H - l.y - 4); g.clip();
+        for (var i = 0; i < 7; i++) { var a = (k ? 1 : -1) * 0.25 + (i - 3) * 0.13 + Math.sin(t * 0.7 + k * 2) * 0.35; g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x + Math.sin(a) * H * 2, l.y + Math.cos(a) * H * 2); g.stroke(); }
+        g.restore();
+      });
+      g.globalAlpha = 1;
+    }
+    drawBooth(t, drop);
+    g.fillStyle = "#fff"; lasers.forEach(function (l) { g.fillRect(l.x - 6, l.y - 1, 12, 4); });
+    cheers = cheers.filter(function (c) { return now - c.t < 1600; });
+    g.font = "700 " + fs + "px " + MONO; g.textAlign = "center"; g.textBaseline = "middle";
+    people.forEach(function (p) {
+      if (hit(p.b, gb, 4)) return;
+      var up = drop && Math.sin(t * 6.6 + p.r * 2.2) > -0.55 + p.s * 0.5;
+      for (var i = 0; i < cheers.length && !up; i++) { var q = Math.hypot(p.x - cheers[i].x, p.y - cheers[i].y), a = (now - cheers[i].t) / 1600; up = Math.abs(q - a * 320) < 70; }
+      g.fillStyle = up ? "#fff" : p.s > 0.6 ? "#b9b9be" : "#77777d";
+      g.fillText(up ? "\\o/" : "o", p.x, p.y + (still ? 0 : Math.sin(t * 6.6 + p.r * 6) * (drop ? 2 : 1)));
+    });
+    art(GHOST, gx, gy, ghost.w, ghost.f, "#fff");
+    art(drop ? TICKUP : TICK, tick.x, tick.y + (still ? 0 : Math.sin(t * 6.6) * 1.5), tick.w, tick.f, "#ffc266", "#9a9aa0");
+    // CO2
+    jets.forEach(function (j) {
+      var on = now < j.on; j.el.classList.toggle("lit", on);
+      if (on) for (var i = 0; i < 14; i++) puffs.push({ x: j.x, y: j.y + 4, vx: (Math.random() - 0.5) * 1.8, vy: 3 + Math.random() * 5, a: 1, s: 2 + Math.random() * 4 });
+    });
+    puffs = puffs.filter(function (p) { return p.a > 0.04 && p.y < H - 50; });
+    puffs.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vy *= 0.95; p.a *= 0.945; p.s += 0.12; g.fillStyle = "rgba(255,255,255," + p.a.toFixed(2) + ")"; g.beginPath(); g.arc(p.x, p.y, p.s / 2, 0, 7); g.fill(); });
+  }
+
+  // tap the floor and hands go up around you; tap CO2 and it goes off
+  cv.addEventListener("click", function (e) { var r = cv.getBoundingClientRect(); if (!still) cheers.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }); });
+  [].forEach.call(club.querySelectorAll("[data-co2]"), function (b, i) { b.addEventListener("click", function () { if (!still) jets[i].on = performance.now() + 900; }); });
+
+  var seen = true, last = 0;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(club);
+  function loop(now) { if (seen && now - last > 32) { last = now; draw(now); } requestAnimationFrame(loop); }
+  layout(); addEventListener("resize", layout);
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("700 14px 'JetBrains Mono'"), document.fonts.load("20px 'Bebas Neue'")]).then(layout, layout);
+  if (!still) requestAnimationFrame(loop);
 })();
 </script>
 </body>
